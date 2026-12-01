@@ -7,7 +7,7 @@
     <meta name="description"
         content="Portfólio de Alex Nunes, desenvolvedor web júnior com foco em PHP e Laravel. Conheça minhas habilidades e projetos.">
     <title>Alex Nunes | Junior Web Developer</title>
-    <link rel="stylesheet" href="./dist/output.css">
+    <link rel="stylesheet" href="./dist/output.css?v=2">
     <link rel="icon" type="image/png" href="./images/icone.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +24,7 @@
     </style>
 </head>
 
-<body class="text-lg">
+<body class="text-lg" data-image-base="./images/">
     <header class="sticky top-0 z-10">
         <nav class="bg-gray-800 ">
             <div class=" mx-auto px-6 py-4 flex justify-between items-center ">
@@ -145,8 +145,45 @@
             <div class="max-w-4xl mx-auto px-6 ">
                 <h2 class="text-3xl font-bold text-blue-600 mb-4 text-center">PROJETOS</h2>
 
-                <!-- Card Habit Tracker -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <!-- Card Sistema Gerencial -->
+                    <div class="bg-white border rounded-lg p-6 flex flex-col h-full sm:col-span-2">
+                        <div class="flex items-center justify-center gap-6 mb-4">
+                            <h3 class="text-xl font-semibold text-blue-600">SISTEMA GERENCIAL</h3>
+                            <button type="button" class="preview-trigger text-blue-600 hover:text-blue-800 transition"
+                                data-project="sistema-gerencial" aria-label="Visualizar imagens do Sistema Gerencial"
+                                aria-haspopup="dialog" aria-controls="project-preview">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                    stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="3" y="3" width="18" height="18" rx="3" />
+                                    <circle cx="8.5" cy="8.5" r="1.5" />
+                                    <path d="m21 15-5-5L5 21" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <p class="text-gray-600 w-full max-w-prose mx-auto">Sistema de gestão para uso local no Windows, com controle de vendas e metas, notas fiscais e contas a pagar, backup automático do banco de dados e tema claro/escuro. Desenvolvido com Laravel e MySQL, com mais de 180 testes automatizados e pacote de entrega com PHP e MySQL portáteis. Os dados exibidos nas imagens são fictícios, de demonstração.</p>
+
+                        <div class="mt-auto w-full max-w-prose mx-auto">
+                            <ul class="mt-4 mb-8 flex flex-wrap gap-2">
+                                <li class="px-3 py-1 rounded-full border">PHP</li>
+                                <li class="px-3 py-1 rounded-full border">Laravel</li>
+                                <li class="px-3 py-1 rounded-full border">MySQL</li>
+                                <li class="px-3 py-1 rounded-full border">Blade</li>
+                                <li class="px-3 py-1 rounded-full border">Tailwind CSS</li>
+                                <li class="px-3 py-1 rounded-full border">Pest</li>
+                            </ul>
+
+                            <a href="https://github.com/Alexdanielofc/Site_Gerencial" target="_blank"
+                                rel="noopener noreferrer"
+                                class="justify-center flex transition bg-blue-800 text-white px-4 py-3 rounded-md hover:opacity-90 hover:scale-105">
+                                Ver no GitHub
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Card Habit Tracker -->
                     <div class="bg-white border rounded-lg p-6 flex flex-col h-full">
                         <div class="flex items-center justify-center gap-6 mb-4">
                             <h3 class="text-xl font-semibold text-blue-600">HABIT TRACKER</h3>
@@ -313,14 +350,27 @@
                 </button>
             </div>
 
-            <div id="preview-gallery" class="space-y-4">
-                <!-- As imagens serão inseridas pelo JavaScript. -->
+            <figure>
+                <a id="preview-link" href="#" target="_blank" rel="noopener" title="Abrir imagem em tamanho original (nova aba)"
+                    class="block w-full aspect-[16/10] rounded-lg border bg-gray-100 overflow-hidden touch-pan-y">
+                    <img id="preview-image" src="" alt="" draggable="false" class="w-full h-full object-contain">
+                    <span class="sr-only">Abre a imagem em tamanho original em nova aba</span>
+                </a>
+                <figcaption id="preview-caption" class="mt-3 text-center text-sm text-gray-600"></figcaption>
+            </figure>
+
+            <p id="preview-status" class="sr-only" aria-live="polite"></p>
+
+            <div id="preview-controls" class="mt-4 flex items-center justify-between gap-4">
+                <button type="button" id="preview-prev" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded-md border text-2xl text-blue-800 hover:bg-blue-50 transition" aria-label="Imagem anterior">&lsaquo;</button>
+                <p id="preview-counter" class="text-sm text-gray-600"></p>
+                <button type="button" id="preview-next" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded-md border text-2xl text-blue-800 hover:bg-blue-50 transition" aria-label="Próxima imagem">&rsaquo;</button>
             </div>
 
         </div>
     </dialog>
 
-    <script src="./script.js" defer></script>
+    <script src="./script.js?v=2" defer></script>
 </body>
 
 </html>

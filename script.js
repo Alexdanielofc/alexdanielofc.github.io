@@ -1,40 +1,122 @@
-const imageBase = window.location.pathname.includes("/en/")
-    ? "../images/"
-    : "./images/";
+// Idioma da página (pt ou en) e pasta base das imagens (definida no <body> de cada HTML).
+const lang = document.documentElement.lang.startsWith("en") ? "en" : "pt";
+const imageBase = document.body.dataset.imageBase;
 
+// Apenas dados: textos da interface (aria-labels, títulos) ficam no HTML de cada idioma.
 const projects = {
-    "habit-tracker": {
-        title: "Habit Tracker",
+    "sistema-gerencial": {
+        title: { pt: "Sistema Gerencial", en: "Management System" },
         images: [
             {
-                src: imageBase + "habit-tracker/cadastro.png",
-                alt: "Tela de cadastro de Usuario"
+                src: imageBase + "sistema-gerencial/inicio.webp",
+                alt: {
+                    pt: "Painel de controle do Sistema Gerencial com os módulos de vendas e metas, notas fiscais e contas a pagar",
+                    en: "Management System dashboard showing the sales and goals, invoices and accounts payable modules"
+                },
+                caption: {
+                    pt: "Tela inicial (dados fictícios de demonstração)",
+                    en: "Home screen (fictitious demo data)"
+                }
             },
             {
-                src: imageBase + "habit-tracker/deshboard.png",
-                alt: "tela de deshboard de hábitos"
+                src: imageBase + "sistema-gerencial/backup.webp",
+                alt: {
+                    pt: "Central de Backup com os indicadores e a lista de backups locais armazenados",
+                    en: "Backup Center with indicators and the list of stored local backups"
+                },
+                caption: {
+                    pt: "Central de backup do banco de dados",
+                    en: "Database backup center"
+                }
             },
             {
-                src: imageBase + "habit-tracker/habitos.png",
-                alt: "Visualização dos hábitos cadastrados"
+                src: imageBase + "sistema-gerencial/contas-a-pagar-tema-escuro.webp",
+                alt: {
+                    pt: "Tela avançada de contas a pagar com filtros, totais do período e tabela de contas, em tema escuro",
+                    en: "Advanced accounts payable screen with filters, period totals and a bills table, in dark theme"
+                },
+                caption: {
+                    pt: "Contas a pagar no tema escuro",
+                    en: "Accounts payable in dark theme"
+                }
             }
         ]
     },
 
-    "portifolio":{
-        title: "Portifólio",
+    "habit-tracker": {
+        title: { pt: "Habit Tracker", en: "Habit Tracker" },
         images: [
             {
-                src: imageBase + "portifolio/apresentacao.png",
-                alt: "tela de apresentaçao"
+                src: imageBase + "habit-tracker/cadastro.webp",
+                alt: {
+                    pt: "Tela de cadastro de usuário do Habit Tracker",
+                    en: "Habit Tracker user registration screen"
+                },
+                caption: {
+                    pt: "Cadastro de novos usuários",
+                    en: "New user registration"
+                }
             },
             {
-                src: imageBase + "portifolio/projetos.png",
-                alt: "tela de projetos"
+                src: imageBase + "habit-tracker/deshboard.webp",
+                alt: {
+                    pt: "Dashboard do Habit Tracker com o acompanhamento dos hábitos",
+                    en: "Habit Tracker dashboard with habit progress"
+                },
+                caption: {
+                    pt: "Dashboard de acompanhamento de hábitos",
+                    en: "Habit tracking dashboard"
+                }
             },
             {
-                src: imageBase + "portifolio/sobre.png",
-                alt: "tela de sobre e habilidades"
+                src: imageBase + "habit-tracker/habitos.webp",
+                alt: {
+                    pt: "Lista dos hábitos cadastrados no Habit Tracker",
+                    en: "List of habits registered in Habit Tracker"
+                },
+                caption: {
+                    pt: "Visualização dos hábitos cadastrados",
+                    en: "Registered habits overview"
+                }
+            }
+        ]
+    },
+
+    "portifolio": {
+        title: { pt: "Portfólio", en: "Portfolio" },
+        images: [
+            {
+                src: imageBase + "portifolio/apresentacao.webp",
+                alt: {
+                    pt: "Seção de apresentação do portfólio",
+                    en: "Introduction section of the portfolio"
+                },
+                caption: {
+                    pt: "Seção de apresentação",
+                    en: "Introduction section"
+                }
+            },
+            {
+                src: imageBase + "portifolio/projetos.webp",
+                alt: {
+                    pt: "Seção de projetos do portfólio",
+                    en: "Projects section of the portfolio"
+                },
+                caption: {
+                    pt: "Seção de projetos",
+                    en: "Projects section"
+                }
+            },
+            {
+                src: imageBase + "portifolio/sobre.webp",
+                alt: {
+                    pt: "Seções Sobre e Habilidades do portfólio",
+                    en: "About and Skills sections of the portfolio"
+                },
+                caption: {
+                    pt: "Seções Sobre e Habilidades",
+                    en: "About and Skills sections"
+                }
             }
         ]
     }
@@ -42,10 +124,38 @@ const projects = {
 
 const previewDialog = document.querySelector("#project-preview");
 const previewTitle = document.querySelector("#preview-title");
-const previewGallery = document.querySelector("#preview-gallery");
+const previewImage = document.querySelector("#preview-image");
+const previewLink = document.querySelector("#preview-link");
+const previewCaption = document.querySelector("#preview-caption");
+const previewCounter = document.querySelector("#preview-counter");
+const previewStatus = document.querySelector("#preview-status");
+const previewControls = document.querySelector("#preview-controls");
+const previousButton = document.querySelector("#preview-prev");
+const nextButton = document.querySelector("#preview-next");
 const closePreviewButton = document.querySelector("#close-preview");
-
 const previewButtons = document.querySelectorAll(".preview-trigger");
+
+let currentProject = null;
+let currentIndex = 0;
+
+// Mostra a imagem de posição `index` (navegação circular) e pré-carrega a seguinte.
+function showImage(index) {
+    const total = currentProject.images.length;
+    currentIndex = (index + total) % total;
+
+    const image = currentProject.images[currentIndex];
+
+    previewImage.src = image.src;
+    previewImage.alt = image.alt[lang];
+    previewLink.href = image.src;
+    previewCaption.textContent = image.caption[lang];
+    previewCounter.textContent = (currentIndex + 1) + " / " + total;
+    previewStatus.textContent = (currentIndex + 1) + " / " + total + " — " + image.caption[lang];
+
+    if (total > 1) {
+        new Image().src = currentProject.images[(currentIndex + 1) % total].src;
+    }
+}
 
 function openProjectPreview(projectId) {
     const project = projects[projectId];
@@ -54,19 +164,13 @@ function openProjectPreview(projectId) {
         return;
     }
 
-    previewTitle.textContent = project.title;
-    previewGallery.replaceChildren();
+    currentProject = project;
+    previewTitle.textContent = project.title[lang];
 
-    project.images.forEach((image) => {
-        const img = document.createElement("img");
+    // Com apenas uma imagem, setas e contador não fazem sentido.
+    previewControls.hidden = project.images.length < 2;
 
-        img.src = image.src;
-        img.alt = image.alt;
-        img.className = "w-full h-auto rounded-lg border";
-
-        previewGallery.appendChild(img);
-    });
-
+    showImage(0);
     previewDialog.showModal();
 }
 
@@ -76,18 +180,49 @@ previewButtons.forEach((button) => {
     });
 });
 
+previousButton.addEventListener("click", () => showImage(currentIndex - 1));
+nextButton.addEventListener("click", () => showImage(currentIndex + 1));
+
 closePreviewButton.addEventListener("click", () => {
     previewDialog.close();
 });
 
+// Clique no fundo (backdrop) fecha o dialog.
 previewDialog.addEventListener("click", (event) => {
     if (event.target === previewDialog) {
         previewDialog.close();
     }
 });
 
-document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && previewDialog.open) {
-        previewDialog.close();
+// Setas do teclado. O Esc já é tratado nativamente pelo <dialog>.
+previewDialog.addEventListener("keydown", (event) => {
+    if (currentProject.images.length < 2) {
+        return;
     }
+
+    if (event.key === "ArrowLeft") {
+        showImage(currentIndex - 1);
+    } else if (event.key === "ArrowRight") {
+        showImage(currentIndex + 1);
+    }
+});
+
+// Swipe no celular: arrastar mais de 50px na horizontal (e mais horizontal que vertical) troca a imagem.
+let touchStartX = 0;
+let touchStartY = 0;
+
+previewLink.addEventListener("touchstart", (event) => {
+    touchStartX = event.changedTouches[0].clientX;
+    touchStartY = event.changedTouches[0].clientY;
+}, { passive: true });
+
+previewLink.addEventListener("touchend", (event) => {
+    const dx = event.changedTouches[0].clientX - touchStartX;
+    const dy = event.changedTouches[0].clientY - touchStartY;
+
+    if (currentProject.images.length < 2 || Math.abs(dx) < 50 || Math.abs(dx) <= Math.abs(dy)) {
+        return;
+    }
+
+    showImage(dx > 0 ? currentIndex - 1 : currentIndex + 1);
 });

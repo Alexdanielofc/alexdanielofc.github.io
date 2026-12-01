@@ -4,6 +4,7 @@
   "description": "Portfólio profissional de Alex Nunes, desenvolvedor júnior com foco em PHP e Laravel, em evolução na área de Dados e Inteligência Artificial.",
   "main": "index.js",
   "scripts": {
+    "build": "tailwindcss -i ./src/input.css -o ./dist/output.css --minify",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
