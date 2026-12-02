@@ -164,57 +164,63 @@
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <!-- Card Sistema Gerencial -->
-                    <div class="bg-white border rounded-lg p-6 flex flex-col h-full sm:col-span-2">
-                        <div class="flex items-center justify-center gap-6 mb-4">
-                            <h3 class="text-xl font-semibold text-blue-600">SISTEMA GERENCIAL</h3>
-                            <button type="button" class="preview-trigger text-blue-600 hover:text-blue-800 transition"
-                                data-project="sistema-gerencial" aria-label="Visualizar imagens do Sistema Gerencial"
-                                aria-haspopup="dialog" aria-controls="project-preview">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                                    stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="3" y="3" width="18" height="18" rx="3" />
-                                    <circle cx="8.5" cy="8.5" r="1.5" />
-                                    <path d="m21 15-5-5L5 21" />
-                                </svg>
-                            </button>
-                        </div>
+                    <div class="bg-white border rounded-lg p-6 sm:col-span-2">
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+                            <div class="md:col-span-7 flex flex-col h-full">
+                                <div class="flex flex-wrap items-center gap-3 mb-3">
+                                    <h3 class="text-xl font-semibold text-blue-600">SISTEMA GERENCIAL</h3>
+                                    <span class="text-xs font-semibold text-green-800 bg-green-50 border border-green-200 px-2.5 py-0.5 rounded-full">Concluído</span>
+                                </div>
 
-                        <p class="text-gray-600 w-full max-w-prose mx-auto">Sistema de gestão para uso local no Windows, com controle de vendas e metas, notas fiscais e contas a pagar, backup automático do banco de dados e tema claro/escuro. Desenvolvido com Laravel e MySQL, com mais de 180 testes automatizados e pacote de entrega com PHP e MySQL portáteis. Os dados exibidos nas imagens são fictícios, de demonstração.</p>
+                                <p class="text-gray-600">Sistema de gestão para uso local no Windows, com controle de vendas e metas, notas fiscais e contas a pagar, backup automático do banco de dados e tema claro/escuro. Desenvolvido com Laravel e MySQL, com mais de 180 testes automatizados e pacote de entrega com PHP e MySQL portáteis. Os dados exibidos nas imagens são fictícios, de demonstração.</p>
 
-                        <div class="mt-auto w-full max-w-prose mx-auto">
-                            <ul class="mt-4 mb-8 flex flex-wrap gap-2">
-                                <li class="px-3 py-1 rounded-full border">PHP</li>
-                                <li class="px-3 py-1 rounded-full border">Laravel</li>
-                                <li class="px-3 py-1 rounded-full border">MySQL</li>
-                                <li class="px-3 py-1 rounded-full border">Blade</li>
-                                <li class="px-3 py-1 rounded-full border">Tailwind CSS</li>
-                                <li class="px-3 py-1 rounded-full border">Pest</li>
-                            </ul>
+                                <div class="mt-auto pt-4">
+                                    <ul class="mb-6 flex flex-wrap gap-2 text-base">
+                                        <li class="px-3 py-1 rounded-full border">PHP</li>
+                                        <li class="px-3 py-1 rounded-full border">Laravel</li>
+                                        <li class="px-3 py-1 rounded-full border">MySQL</li>
+                                        <li class="px-3 py-1 rounded-full border">Blade</li>
+                                        <li class="px-3 py-1 rounded-full border">Tailwind CSS</li>
+                                        <li class="px-3 py-1 rounded-full border">Pest</li>
+                                    </ul>
 
-                            <a href="https://github.com/Alexdanielofc/Site_Gerencial" target="_blank"
-                                rel="noopener noreferrer"
-                                class="justify-center flex transition bg-blue-800 text-white px-4 py-3 rounded-md hover:opacity-90 hover:scale-105">
-                                Ver no GitHub
-                            </a>
+                                    <a href="https://github.com/Alexdanielofc/Site_Gerencial" target="_blank"
+                                        rel="noopener noreferrer"
+                                        class="justify-center flex transition bg-blue-800 text-white font-semibold px-4 py-3 rounded-md hover:opacity-90 hover:scale-[1.02] motion-reduce:hover:transform-none">
+                                        Ver no GitHub
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="md:col-span-5">
+                                <button type="button" data-project="sistema-gerencial"
+                                    aria-label="Visualizar as 3 telas do Sistema Gerencial"
+                                    aria-haspopup="dialog" aria-controls="project-preview"
+                                    class="preview-trigger group relative block w-full overflow-hidden rounded-lg border bg-gray-50 shadow-sm hover:border-blue-500 hover:shadow-md transition cursor-pointer">
+                                    <img src="./images/sistema-gerencial/inicio.webp"
+                                        alt="Miniatura do painel de controle do Sistema Gerencial"
+                                        width="664" height="536" loading="lazy" decoding="async"
+                                        class="w-full aspect-[16/12] object-cover object-top group-hover:scale-[1.03] transition duration-300 motion-reduce:transition-none motion-reduce:group-hover:transform-none">
+                                    <span class="absolute bottom-3 right-3 inline-flex items-center gap-1.5 rounded-full bg-gray-900/85 px-3 py-1.5 text-xs font-semibold text-white shadow group-hover:bg-blue-700 transition">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24"
+                                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                            stroke-linejoin="round" aria-hidden="true">
+                                            <rect x="3" y="3" width="18" height="18" rx="3" />
+                                            <circle cx="8.5" cy="8.5" r="1.5" />
+                                            <path d="m21 15-5-5L5 21" />
+                                        </svg>
+                                        Ver 3 telas
+                                    </span>
+                                </button>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Card Habit Tracker -->
                     <div class="bg-white border rounded-lg p-6 flex flex-col h-full">
-                        <div class="flex items-center justify-center gap-6 mb-4">
+                        <div class="flex items-start justify-between gap-2 mb-3">
                             <h3 class="text-xl font-semibold text-blue-600">HABIT TRACKER</h3>
-                            <button type="button" class="preview-trigger text-blue-600 hover:text-blue-800 transition"
-                                data-project="habit-tracker" aria-label="Visualizar imagens do Habit Tracker"
-                                aria-haspopup="dialog" aria-controls="project-preview">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                                    stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="3" y="3" width="18" height="18" rx="3" />
-                                    <circle cx="8.5" cy="8.5" r="1.5" />
-                                    <path d="m21 15-5-5L5 21" />
-                                </svg>
-                            </button>
+                            <span class="shrink-0 text-xs font-semibold text-green-800 bg-green-50 border border-green-200 px-2.5 py-0.5 rounded-full">Concluído</span>
                         </div>
 
                         <p class="text-gray-600">Aplicação web desenvolvida com Laravel e MySQL para acompanhamento de
@@ -223,98 +229,124 @@
 
                         <div class="mt-auto">
                             <!-- Lista de habilidades do habit tracker -->
-                            <ul class="mt-4 mb-8 flex flex-wrap gap-2">
+                            <ul class="mt-4 mb-6 flex flex-wrap gap-2 text-base">
                                 <li class="px-3 py-1 rounded-full border">PHP</li>
                                 <li class="px-3 py-1 rounded-full border">Laravel</li>
                                 <li class="px-3 py-1 rounded-full border">MySQL</li>
                                 <li class="px-3 py-1 rounded-full border">Blade</li>
                                 <li class="px-3 py-1 rounded-full border">Tailwind CSS</li>
-
                             </ul>
 
-                            <!-- Botao habit tracker -->
-                            <a href="https://github.com/Alexdanielofc/habit-tracker-php" target="_blank"
-                                rel="noopener noreferrer"
-                                class="justify-center flex transition bg-blue-800 text-white px-4 py-3 rounded-md hover:opacity-90 hover:scale-105">
-                                Ver no GitHub
-                            </a>
+                            <!-- Botoes habit tracker -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-base">
+                                <button type="button" data-project="habit-tracker"
+                                    aria-label="Visualizar as 3 telas do Habit Tracker"
+                                    aria-haspopup="dialog" aria-controls="project-preview"
+                                    class="preview-trigger inline-flex items-center justify-center gap-2 border border-blue-800 text-blue-800 font-semibold px-3 py-2.5 rounded-md hover:bg-blue-50 transition cursor-pointer">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="3" y="3" width="18" height="18" rx="3" />
+                                        <circle cx="8.5" cy="8.5" r="1.5" />
+                                        <path d="m21 15-5-5L5 21" />
+                                    </svg>
+                                    Ver telas (3)
+                                </button>
+                                <a href="https://github.com/Alexdanielofc/habit-tracker-php" target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-center transition bg-blue-800 text-white font-semibold px-3 py-2.5 rounded-md hover:opacity-90">
+                                    Ver no GitHub
+                                </a>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Card Portifolio -->
                     <div class="bg-white border rounded-lg p-6 flex flex-col h-full">
-                        <div class="flex items-center justify-center gap-6 mb-4">
+                        <div class="flex items-start justify-between gap-2 mb-3">
                             <h3 class="text-xl font-semibold text-blue-600">PORTIFÓLIO PESSOAL</h3>
-                            <button type="button" class="preview-trigger text-blue-600 hover:text-blue-800 transition"
-                                data-project="portifolio" aria-label="Visualizar imagens do Portfólio"
-                                aria-haspopup="dialog" aria-controls="project-preview">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
-                                    fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
-                                    stroke-linejoin="round" aria-hidden="true">
-                                    <rect x="3" y="3" width="18" height="18" rx="3" />
-                                    <circle cx="8.5" cy="8.5" r="1.5" />
-                                    <path d="m21 15-5-5L5 21" />
-                                </svg>
-                            </button>
+                            <span class="shrink-0 text-xs font-semibold text-green-800 bg-green-50 border border-green-200 px-2.5 py-0.5 rounded-full">Concluído</span>
                         </div>
+
                         <p class="text-gray-600">Este site: portfólio estático e responsivo, feito com HTML e Tailwind
                             CSS e publicado no GitHub Pages.</p>
 
                         <div class="mt-auto">
                             <!-- Lista de habilidades Portifolio -->
-                            <ul class="mt-4 mb-8 flex flex-wrap gap-2">
+                            <ul class="mt-4 mb-6 flex flex-wrap gap-2 text-base">
                                 <li class="px-3 py-1 rounded-full border">HTML</li>
                                 <li class="px-3 py-1 rounded-full border">Tailwind CSS</li>
                                 <li class="px-3 py-1 rounded-full border">JavaScript</li>
                                 <li class="px-3 py-1 rounded-full border">GitHub Pages</li>
                             </ul>
 
-                            <!-- Botao Portifolio -->
-                            <a href="https://github.com/Alexdanielofc/alexdanielofc.github.io" target="_blank"
-                                rel="noopener noreferrer"
-                                class="justify-center flex transition bg-blue-800 text-white px-4 py-3 rounded-md hover:opacity-90 hover:scale-105">
-                                Ver no GitHub
-                            </a>
+                            <!-- Botoes Portifolio -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-base">
+                                <button type="button" data-project="portifolio"
+                                    aria-label="Visualizar as 3 telas do Portfólio"
+                                    aria-haspopup="dialog" aria-controls="project-preview"
+                                    class="preview-trigger inline-flex items-center justify-center gap-2 border border-blue-800 text-blue-800 font-semibold px-3 py-2.5 rounded-md hover:bg-blue-50 transition cursor-pointer">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <rect x="3" y="3" width="18" height="18" rx="3" />
+                                        <circle cx="8.5" cy="8.5" r="1.5" />
+                                        <path d="m21 15-5-5L5 21" />
+                                    </svg>
+                                    Ver telas (3)
+                                </button>
+                                <a href="https://github.com/Alexdanielofc/alexdanielofc.github.io" target="_blank"
+                                    rel="noopener noreferrer"
+                                    class="inline-flex items-center justify-center transition bg-blue-800 text-white font-semibold px-3 py-2.5 rounded-md hover:opacity-90">
+                                    Ver no GitHub
+                                </a>
+                            </div>
                         </div>
                     </div>
 
                     <!-- Card Agente de IA -->
-                    <div class="bg-white border rounded-lg flex flex-col h-full p-6">
-                        <h3 class="text-xl font-semibold text-blue-600 mb-2 text-center">AGENTE DE IA</h3>
+                    <div class="bg-white border-2 border-dashed border-slate-500 rounded-lg flex flex-col h-full p-6">
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <h3 class="text-xl font-semibold text-blue-600">AGENTE DE IA</h3>
+                            <span class="shrink-0 text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Em andamento</span>
+                        </div>
                         <p class="text-gray-600">Agente de IA em Python com engenharia de prompt. Projeto em
-                            desenvolvimento.</p><br>
+                            desenvolvimento.</p>
 
                         <div class="mt-auto">
                             <!-- Lista de habilidades do agente de IA -->
-                            <ul class="mt-4 mb-8 flex flex-wrap gap-2">
+                            <ul class="mt-4 mb-6 flex flex-wrap gap-2 text-base">
                                 <li class="px-3 py-1 rounded-full border">Python</li>
                                 <li class="px-3 py-1 rounded-full border">Engenharia de Prompt</li>
                             </ul>
 
-                            <!-- Botao agente de IA -->
-                            <p class="justify-center flex mt-6 bg-gray-500 italic text-white px-4 py-3 rounded-md">
-                                Em desenvolvimento
+                            <!-- Status agente de IA -->
+                            <p class="justify-center flex border border-amber-200 bg-amber-50 text-amber-800 text-sm font-medium px-4 py-2.5 rounded-md">
+                                Repositório em breve
                             </p>
                         </div>
                     </div>
 
                     <!-- Card Link na bio -->
-                    <div class="bg-white border rounded-lg flex flex-col h-full p-6">
-                        <h3 class="text-xl font-semibold text-blue-600 mb-2 text-center">LINK NA BIO</h3>
+                    <div class="bg-white border-2 border-dashed border-slate-500 rounded-lg flex flex-col h-full p-6">
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <h3 class="text-xl font-semibold text-blue-600">LINK NA BIO</h3>
+                            <span class="shrink-0 text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Em andamento</span>
+                        </div>
                         <p class="text-gray-600">Página de links no estilo "link na bio", feita em PHP puro, com cartões
                             de links ativos, tela de administração e formulário para adicionar links.</p>
 
                         <div class="mt-auto">
                             <!-- Lista de habilidades Link na Bio -->
-                            <ul class="mt-4 mb-8 flex flex-wrap gap-2">
+                            <ul class="mt-4 mb-6 flex flex-wrap gap-2 text-base">
                                 <li class="px-3 py-1 rounded-full border">PHP</li>
                                 <li class="px-3 py-1 rounded-full border">HTML</li>
                                 <li class="px-3 py-1 rounded-full border">CSS</li>
                             </ul>
 
-                            <!-- Botao Link na Bio -->
-                            <p class="justify-center flex mt-6 bg-gray-500 italic text-white px-4 py-3 rounded-md">
-                                Em desenvolvimento
+                            <!-- Status Link na Bio -->
+                            <p class="justify-center flex border border-amber-200 bg-amber-50 text-amber-800 text-sm font-medium px-4 py-2.5 rounded-md">
+                                Repositório em breve
                             </p>
                         </div>
                     </div>
@@ -405,16 +437,16 @@
         </div>
     </footer>
     <dialog id="project-preview"
-        class="w-[calc(100%-2rem)] max-w-3xl max-h-[85vh] rounded-xl p-0 shadow-2xl backdrop:bg-black/60"
+        class="m-auto w-[calc(100%-1.5rem)] sm:w-[calc(100%-3rem)] max-w-5xl max-h-[92vh] rounded-xl p-0 shadow-2xl backdrop:bg-black/65"
         aria-labelledby="preview-title">
-        <div class="p-5 sm:p-6">
+        <div class="p-4 sm:p-6">
 
-            <div class="flex items-center justify-between gap-4 mb-5">
+            <div class="flex items-center justify-between gap-4 mb-4">
                 <h2 id="preview-title" class="text-2xl font-bold text-blue-600">
                     Prévia do projeto
                 </h2>
 
-                <button type="button" id="close-preview" class="text-3xl leading-none text-gray-500 hover:text-gray-900"
+                <button type="button" id="close-preview" class="text-3xl leading-none text-gray-500 hover:text-gray-900 cursor-pointer"
                     aria-label="Fechar prévia">
                     &times;
                 </button>
@@ -422,7 +454,7 @@
 
             <figure>
                 <a id="preview-link" href="#" target="_blank" rel="noopener" title="Abrir imagem em tamanho original (nova aba)"
-                    class="block w-full aspect-[16/10] rounded-lg border bg-gray-100 overflow-hidden touch-pan-y">
+                    class="flex items-center justify-center w-full h-[54vh] sm:h-[66vh] rounded-lg border bg-gray-100 overflow-hidden touch-pan-y">
                     <img id="preview-image" src="" alt="" draggable="false" class="w-full h-full object-contain">
                     <span class="sr-only">Abre a imagem em tamanho original em nova aba</span>
                 </a>
