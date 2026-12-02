@@ -42,12 +42,14 @@
             <div class=" mx-auto px-6 py-4 flex justify-between items-center ">
                 <a href="#apresentacao"
                     class="sm:text-2xl font-bold text-gray-300 hover:text-blue-300 transition">AN</a>
-                <div class="flex gap-2 sm:gap-4 items-center">
+                <div class="flex flex-wrap justify-end gap-2 sm:gap-4 items-center">
                     <a href="#sobre" class="text-sm sm:text-xl text-gray-300 hover:text-blue-300 transition">Sobre</a>
                     <a href="#habilidades"
                         class="text-sm sm:text-xl text-gray-300 hover:text-blue-300 transition">Habilidades</a>
                     <a href="#projetos"
                         class="text-sm sm:text-xl text-gray-300 hover:text-blue-300 transition">Projetos</a>
+                    <a href="#experiencia"
+                        class="text-sm sm:text-xl text-gray-300 hover:text-blue-300 transition">Experiência</a>
                     <a href="#contato"
                         class="text-sm sm:text-xl text-gray-300 hover:text-blue-300 transition">Contato</a>
                     <a href="./en/" lang="en" aria-label="Switch language to English"
@@ -58,58 +60,61 @@
     </header>
 
     <main>
-        <section class="" id="apresentacao">
+        <section class="scroll-mt-20" id="apresentacao">
             <div
-                class="min-h-screen flex flex-col items-center justify-center max-w-4xl mx-auto text-center gap-4 px-6">
-                <p class="text-2xl font-semibold text-gray-800">Olá, eu sou</p>
-                <h1 class="text-5xl font-bold text-blue-600">Alex Nunes</h1>
-                <p class="text-2xl text-blue-500 font-bold">Desenvolvedor Web Júnior | PHP e Laravel</p>
-                <p class="text-gray-600 font-bold">Desenvolvedor web com foco em PHP e Laravel, experiência profissional
-                    com
-                    sistemas ERP, bancos de dados e suporte técnico. Desenvolvo projetos próprios e estou expandindo
-                    meus conhecimentos em Python e inteligência artificial.</p>
-                <div class="flex gap-4">
-                    <a href="#projetos"
-                        class="bg-blue-800 text-white px-4 py-3 rounded-md hover:opacity-90 transition hover:scale-105">Ver
-                        projetos</a>
-                    <a href="#contato"
-                        class="bg-white border-blue-800 text-blue-800 font-bold px-4 py-3 rounded-md border transition hover:opacity-90 hover:scale-105">Entrar
-                        em contato</a>
-                    <a href="./Docs/Curriculo_Alex_Nunes.pdf" target="_blank" rel="noopener noreferrer"
-                        class="bg-blue-800 text-white px-4 py-3 rounded-md hover:opacity-90 transition hover:scale-105">Baixar
-                        Currículo
-                    </a>
+                class="min-h-screen py-12 flex flex-col-reverse md:flex-row items-center justify-between max-w-4xl mx-auto text-center md:text-left gap-8 md:gap-10 px-6">
+                <div class="flex flex-col gap-4">
+                    <p class="text-2xl font-semibold text-gray-800">Olá, eu sou</p>
+                    <h1 class="text-5xl font-bold text-blue-600">Alex Nunes</h1>
+                    <p class="text-2xl text-blue-500 font-bold">Desenvolvedor Web Júnior | PHP e Laravel</p>
+                    <p class="text-gray-600 font-bold">Desenvolvedor web com foco em PHP e Laravel, experiência profissional
+                        com sistemas ERP, bancos de dados e suporte técnico. Desenvolvo projetos próprios e estou expandindo
+                        meus conhecimentos em Python e inteligência artificial.</p>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-4 mt-2">
+                        <a href="#projetos"
+                            class="bg-blue-800 text-white px-4 py-3 rounded-md hover:opacity-90 transition hover:scale-105">Ver
+                            projetos</a>
+                        <a href="#contato"
+                            class="bg-white border-blue-800 text-blue-800 font-bold px-4 py-3 rounded-md border transition hover:opacity-90 hover:scale-105">Entrar
+                            em contato</a>
+                        <a href="./Docs/Curriculo_Alex_Nunes.pdf" target="_blank" rel="noopener noreferrer"
+                            class="bg-blue-800 text-white px-4 py-3 rounded-md hover:opacity-90 transition hover:scale-105">Baixar
+                            Currículo
+                        </a>
+                    </div>
                 </div>
+                <img src="./images/perfil.webp" alt="Foto de Alex Nunes em ambiente de desenvolvimento"
+                    width="240" height="240" fetchpriority="high" decoding="async"
+                    class="w-44 h-44 sm:w-60 sm:h-60 rounded-2xl object-cover shadow-[10px_10px_0px_#2563eb,14px_14px_28px_rgba(37,99,235,0.28)] transition-all duration-300 ease-out hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[15px_15px_0px_#1d4ed8,20px_20px_34px_rgba(29,78,216,0.38)] motion-reduce:transition-none motion-reduce:hover:transform-none shrink-0">
             </div>
         </section>
 
-        <section class="py-20" id="sobre">
+        <section class="py-20 scroll-mt-20" id="sobre">
             <div class="max-w-4xl mx-auto px-6 text-center">
                 <h2 class="text-3xl font-bold text-blue-600 mb-4">SOBRE</h2>
                 <div class="max-w-4xl mx-auto px-6 text-center bg-white border rounded-lg p-6">
 
                     <p class="leading-relaxed text-gray-600">
-                        Sou desenvolvedor web júnior, com foco em PHP e Laravel,
-                        e experiência profissional em tecnologia da informação,
-                        implantação de sistemas ERP, bancos de dados e suporte
-                        técnico. Gosto de resolver problemas e desenvolver
-                        soluções práticas para necessidades reais.
+                        Sou desenvolvedor web júnior com foco em PHP e Laravel, graduado
+                        em Análise e Desenvolvimento de Sistemas, e com experiência
+                        profissional em tecnologia da informação, implantação de sistemas
+                        ERP, bancos de dados e suporte técnico. Gosto de investigar
+                        problemas e desenvolver soluções práticas para necessidades reais.
                     </p>
 
                     <p class="leading-relaxed text-gray-600 mt-4">
-                        Concluí o Habit Tracker, uma aplicação web desenvolvida
-                        com Laravel e MySQL, e continuo aprimorando minhas
-                        habilidades por meio de projetos próprios. Atualmente,
-                        estou aprofundando meus conhecimentos em Python,
-                        inteligência artificial e engenharia de prompt,
-                        enquanto concluo minha graduação em Análise e
-                        Desenvolvimento de Sistemas.
+                        Desenvolvi o <strong>Sistema Gerencial</strong> — aplicação completa com
+                        Laravel e MySQL para controle financeiro, backup automático e mais de
+                        180 testes automatizados com Pest — além do <strong>Habit Tracker</strong>.
+                        Atualmente, sigo aprimorando minhas habilidades por meio de projetos
+                        próprios e aprofundando conhecimentos em Python, agentes de IA e
+                        engenharia de prompt.
                     </p>
                 </div>
             </div>
         </section>
 
-        <section class="py-20" id="habilidades">
+        <section class="py-20 scroll-mt-20" id="habilidades">
             <div class="max-w-4xl mx-auto px-6 ">
                 <h2 class="text-3xl font-bold text-blue-600 mb-4 text-center">HABILIDADES</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
@@ -120,7 +125,7 @@
                             <li>PHP</li>
                             <li>Laravel</li>
                             <li>MySQL</li>
-                            <li>PHPUnit</li>
+                            <li>Pest / PHPUnit</li>
                         </ul>
                     </div>
                     <div class="bg-white border rounded-lg p-6">
@@ -153,7 +158,7 @@
             </div>
         </section>
 
-        <section class="py-20" id="projetos">
+        <section class="py-20 scroll-mt-20" id="projetos">
             <div class="max-w-4xl mx-auto px-6 ">
                 <h2 class="text-3xl font-bold text-blue-600 mb-4 text-center">PROJETOS</h2>
 
@@ -317,9 +322,62 @@
             </div>
         </section>
 
+        <section class="py-20 scroll-mt-20" id="experiencia">
+            <div class="max-w-4xl mx-auto px-6">
+                <h2 class="text-3xl font-bold text-blue-600 mb-6 text-center">EXPERIÊNCIA E FORMAÇÃO</h2>
+
+                <div class="relative border-l-2 border-blue-200 ml-3 pl-6 space-y-6">
+
+                    <!-- Experiencia ERP -->
+                    <article class="relative bg-white border rounded-lg p-6">
+                        <span class="absolute -left-[34px] top-7 w-4 h-4 rounded-full bg-blue-600 border-4 border-white"
+                            aria-hidden="true"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-2">
+                            <h3 class="text-xl font-semibold text-blue-600">Empresas de Sistemas ERP — Flypper Sistemas, Zoom Tecnologias e AM Sistemas</h3>
+                            <span class="self-start shrink-0 text-sm font-medium text-blue-800 bg-blue-50 border border-blue-200 px-3 py-0.5 rounded-full">Experiência Profissional</span>
+                        </div>
+                        <p class="font-medium text-gray-800 mb-3">Técnico de Informática / Representante Comercial</p>
+                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                            <li>Suporte técnico e treinamento presencial e remoto para usuários de sistemas ERP.</li>
+                            <li>Consultas e manipulação de dados em banco de dados para análise e resolução de problemas.</li>
+                            <li>Apoio a vendas, relacionamento com clientes e rotinas administrativas.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Experiencia WN Telecom -->
+                    <article class="relative bg-white border rounded-lg p-6">
+                        <span class="absolute -left-[34px] top-7 w-4 h-4 rounded-full bg-blue-600 border-4 border-white"
+                            aria-hidden="true"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-2">
+                            <h3 class="text-xl font-semibold text-blue-600">WN Telecom</h3>
+                            <span class="self-start shrink-0 text-sm font-medium text-blue-800 bg-blue-50 border border-blue-200 px-3 py-0.5 rounded-full">Experiência Profissional</span>
+                        </div>
+                        <p class="font-medium text-gray-800 mb-3">Técnico de Informática</p>
+                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                            <li>Manutenção preventiva e corretiva de equipamentos, presencial e remotamente.</li>
+                            <li>Configuração e suporte a redes internas e equipamentos de infraestrutura.</li>
+                            <li>Configuração e manutenção de PABX físico e em nuvem, além de telefonia analógica e IP.</li>
+                        </ul>
+                    </article>
+
+                    <!-- Formacao ADS -->
+                    <article class="relative bg-white border rounded-lg p-6">
+                        <span class="absolute -left-[34px] top-7 w-4 h-4 rounded-full bg-blue-600 border-4 border-white"
+                            aria-hidden="true"></span>
+                        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-2">
+                            <h3 class="text-xl font-semibold text-blue-600">Superior de Tecnologia em Análise e Desenvolvimento de Sistemas</h3>
+                            <span class="self-start shrink-0 text-sm font-medium text-green-800 bg-green-50 border border-green-200 px-3 py-0.5 rounded-full">Concluído em 2026</span>
+                        </div>
+                        <p class="font-medium text-gray-800">Universidade Cesumar (UniCesumar)</p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
     </main>
 
-    <footer class="bg-gray-800 text-white py-20" id="contato">
+    <footer class="bg-gray-800 text-white py-20 scroll-mt-20" id="contato">
         <div class="max-w-4xl mx-auto px-6">
             <h2 class="text-4xl font-bold text-white mb-4 text-center">Contato</h2>
             <p class="text-2xl text-gray-300 text-center">Vamos conversar sobre tecnologia?<br> Estou aberto a
