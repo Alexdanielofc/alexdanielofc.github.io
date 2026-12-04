@@ -265,3 +265,65 @@ if (menuToggleButton && mobileMenu) {
         });
     });
 }
+
+// Botão de copiar endereço de e-mail para a área de transferência.
+const copyEmailButton = document.querySelector("#copy-email");
+const copyEmailLabel = document.querySelector("#copy-email-label");
+const copyIconDefault = document.querySelector("#copy-icon-default");
+const copyIconCheck = document.querySelector("#copy-icon-check");
+const copyEmailStatus = document.querySelector("#copy-email-status");
+
+if (copyEmailButton && copyEmailLabel) {
+    let resetCopyTimer = null;
+
+    function setCopiedVisualState(copied) {
+        const defaultLabel = copyEmailButton.dataset.defaultLabel || "Copiar e-mail";
+        const copiedLabel = copyEmailButton.dataset.copiedLabel || "Copiado!";
+
+        copyEmailLabel.textContent = copied ? copiedLabel : defaultLabel;
+
+        if (copyIconDefault && copyIconCheck) {
+            copyIconDefault.classList.toggle("hidden", copied);
+            copyIconCheck.classList.toggle("hidden", !copied);
+        }
+
+        copyEmailButton.classList.toggle("border-green-400", copied);
+        copyEmailButton.classList.toggle("text-green-300", copied);
+        copyEmailButton.classList.toggle("bg-green-950/40", copied);
+        copyEmailButton.classList.toggle("border-white", !copied);
+        copyEmailButton.classList.toggle("text-gray-200", !copied);
+
+        if (copyEmailStatus) {
+            copyEmailStatus.textContent = copied
+                ? (copyEmailButton.dataset.copiedAnnounce || copiedLabel)
+                : "";
+        }
+    }
+
+    copyEmailButton.addEventListener("click", async () => {
+        const email = copyEmailButton.dataset.email;
+        if (!email) {
+            return;
+        }
+
+        try {
+            await navigator.clipboard.writeText(email);
+        } catch {
+            const tempInput = document.createElement("textarea");
+            tempInput.value = email;
+            tempInput.setAttribute("readonly", "");
+            tempInput.style.position = "fixed";
+            tempInput.style.opacity = "0";
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            tempInput.remove();
+        }
+
+        setCopiedVisualState(true);
+        clearTimeout(resetCopyTimer);
+        resetCopyTimer = setTimeout(() => {
+            setCopiedVisualState(false);
+        }, 2000);
+    });
+}
