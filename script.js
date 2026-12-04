@@ -226,3 +226,42 @@ previewLink.addEventListener("touchend", (event) => {
 
     showImage(dx > 0 ? currentIndex - 1 : currentIndex + 1);
 });
+
+// Alternância de tema claro/escuro com persistência em localStorage.
+const themeToggleButton = document.querySelector("#theme-toggle");
+
+function syncThemeState() {
+    const isDark = document.documentElement.classList.contains("dark");
+    if (themeToggleButton) {
+        themeToggleButton.setAttribute("aria-pressed", String(isDark));
+    }
+}
+
+syncThemeState();
+
+if (themeToggleButton) {
+    themeToggleButton.addEventListener("click", () => {
+        const isDark = document.documentElement.classList.toggle("dark");
+        localStorage.setItem("theme", isDark ? "dark" : "light");
+        syncThemeState();
+    });
+}
+
+// Menu mobile recolhível.
+const menuToggleButton = document.querySelector("#menu-toggle");
+const mobileMenu = document.querySelector("#mobile-menu");
+
+if (menuToggleButton && mobileMenu) {
+    menuToggleButton.addEventListener("click", () => {
+        const willOpen = mobileMenu.hidden;
+        mobileMenu.hidden = !willOpen;
+        menuToggleButton.setAttribute("aria-expanded", String(willOpen));
+    });
+
+    mobileMenu.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+            mobileMenu.hidden = true;
+            menuToggleButton.setAttribute("aria-expanded", "false");
+        });
+    });
+}

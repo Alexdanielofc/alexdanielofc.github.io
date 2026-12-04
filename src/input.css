@@ -1,5 +1,27 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
-html { scrollbar-gutter: stable; }
+html {
+    scrollbar-gutter: stable;
+    color-scheme: light;
+}
 
-body:has(dialog[open]) { overflow: hidden; }
+html.dark {
+    color-scheme: dark;
+}
+
+body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background-color: #ffffff;
+    background-image: radial-gradient(circle, #7ce0ff 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+html.dark body {
+    background-color: #0f172a;
+    background-image: radial-gradient(circle, rgba(56, 189, 248, 0.22) 1px, transparent 1px);
+}
+
+body:has(dialog[open]) {
+    overflow: hidden;
+}

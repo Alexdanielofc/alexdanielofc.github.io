@@ -1,0 +1,16 @@
+# Dark Mode (Tailwind v4) e Menu Mobile Responsivo
+
+## Como funciona o Dark Mode
+1. **Variante por classe no Tailwind v4 (`src/input.css`):**
+   - `@custom-variant dark (&:where(.dark, .dark *));` ativa qualquer utilitário `dark:*` quando `<html class="dark">` está presente, mantendo especificidade zero.
+   - `html.dark { color-scheme: dark; }` adapta controles nativos e barra de rolagem do navegador.
+   - O fundo pontilhado claro e escuro (`#0f172a` com pontos `rgba(56, 189, 248, 0.22)`) fica centralizado em `src/input.css`.
+2. **Prevenção de FOUC (`<head>` de `index.html` e `en/index.html`):**
+   - Um script inline síncrono lê `localStorage.getItem("theme")` (ou `prefers-color-scheme: dark` na primeira visita) e aplica `document.documentElement.classList.add("dark")` antes da primeira pintura da página.
+3. **Alternância e acessibilidade (`script.js`):**
+   - O botão `#theme-toggle` alterna `.dark` no `<html>`, persiste `"dark"` ou `"light"` em `localStorage` (compartilhado entre `/` e `/en/`) e sincroniza `aria-pressed`.
+   - Os ícones de Lua (`block dark:hidden`) e Sol (`hidden dark:block`) alternam via CSS puro.
+
+## Como funciona o Menu Mobile
+- Em telas `< 768px` (`md:hidden`), os links de navegação ficam recolhidos em `<div id="mobile-menu" hidden>` e são controlados pelo botão `#menu-toggle` (`aria-expanded` + `aria-controls="mobile-menu"`).
+- Ao clicar em qualquer link interno do menu mobile, o painel fecha automaticamente (`mobileMenu.hidden = true` e `aria-expanded="false"`).

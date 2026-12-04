@@ -19,41 +19,73 @@
     <link rel="alternate" hreflang="pt-BR" href="https://alexdanielofc.github.io/">
     <link rel="alternate" hreflang="en" href="https://alexdanielofc.github.io/en/">
     <link rel="alternate" hreflang="x-default" href="https://alexdanielofc.github.io/">
-    <link rel="stylesheet" href="./dist/output.css?v=2">
+    <link rel="stylesheet" href="./dist/output.css?v=3">
     <link rel="icon" type="image/png" href="./images/icone.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
-    <style>
-        body {
-            font-family: 'IBM Plex Sans', sans-serif;
-
-            background-color: #ffffff;
-            background-image: radial-gradient(circle, #7ce0ff 1px, transparent 1px);
-            background-size: 20px 20px;
+    <script>
+        if (localStorage.getItem("theme") === "dark" || (!localStorage.getItem("theme") && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.classList.add("dark");
         }
-    </style>
+    </script>
 </head>
 
-<body class="text-lg" data-image-base="./images/">
-    <header class="sticky top-0 z-10">
-        <nav class="bg-gray-800 ">
-            <div class=" mx-auto px-6 py-4 flex justify-between items-center ">
+<body class="text-lg text-gray-900 dark:text-slate-100" data-image-base="./images/">
+    <header class="sticky top-0 z-20">
+        <nav class="bg-gray-800 dark:bg-slate-950 dark:border-b dark:border-slate-800">
+            <div class="max-w-5xl mx-auto px-6 py-3.5 flex justify-between items-center">
                 <a href="#apresentacao"
-                    class="sm:text-2xl font-bold text-gray-300 hover:text-blue-300 transition">AN</a>
-                <div class="flex flex-wrap justify-end gap-2 sm:gap-4 items-center">
-                    <a href="#sobre" class="text-sm sm:text-xl text-gray-300 hover:text-blue-300 transition">Sobre</a>
-                    <a href="#habilidades"
-                        class="text-sm sm:text-xl text-gray-300 hover:text-blue-300 transition">Habilidades</a>
-                    <a href="#projetos"
-                        class="text-sm sm:text-xl text-gray-300 hover:text-blue-300 transition">Projetos</a>
-                    <a href="#experiencia"
-                        class="text-sm sm:text-xl text-gray-300 hover:text-blue-300 transition">Experiência</a>
-                    <a href="#contato"
-                        class="text-sm sm:text-xl text-gray-300 hover:text-blue-300 transition">Contato</a>
+                    class="text-xl sm:text-2xl font-bold text-gray-200 hover:text-blue-300 transition">AN</a>
+
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <div class="hidden md:flex items-center gap-5 mr-2">
+                        <a href="#sobre" class="text-base text-gray-300 hover:text-blue-300 transition">Sobre</a>
+                        <a href="#habilidades" class="text-base text-gray-300 hover:text-blue-300 transition">Habilidades</a>
+                        <a href="#projetos" class="text-base text-gray-300 hover:text-blue-300 transition">Projetos</a>
+                        <a href="#experiencia" class="text-base text-gray-300 hover:text-blue-300 transition">Experiência</a>
+                        <a href="#contato" class="text-base text-gray-300 hover:text-blue-300 transition">Contato</a>
+                    </div>
+
+                    <button type="button" id="theme-toggle" aria-label="Alternar tema claro ou escuro" aria-pressed="false"
+                        class="inline-flex items-center justify-center min-w-10 min-h-10 rounded-md border border-gray-500 text-gray-200 hover:text-blue-300 hover:border-blue-300 transition cursor-pointer">
+                        <!-- Icone Lua (visivel no modo claro) -->
+                        <svg class="block dark:hidden" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+                        </svg>
+                        <!-- Icone Sol (visivel no modo escuro) -->
+                        <svg class="hidden dark:block" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2M12 20v2m-7.07-14.93 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+                        </svg>
+                    </button>
+
                     <a href="./en/" lang="en" aria-label="Switch language to English"
-                        class="border-white border rounded-md p-2 text-sm sm:text-sm text-gray-300 hover:text-blue-300 hover:border-blue-300 transition">EN</a>
+                        class="inline-flex items-center justify-center min-h-10 px-2.5 border border-gray-400 rounded-md text-sm font-medium text-gray-200 hover:text-blue-300 hover:border-blue-300 transition">EN</a>
+
+                    <button type="button" id="menu-toggle" aria-label="Abrir ou fechar menu de navegação"
+                        aria-expanded="false" aria-controls="mobile-menu"
+                        class="md:hidden inline-flex items-center justify-center min-w-10 min-h-10 rounded-md border border-gray-500 text-gray-200 hover:text-blue-300 hover:border-blue-300 transition cursor-pointer">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                            fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <line x1="4" x2="20" y1="6" y2="6" />
+                            <line x1="4" x2="20" y1="12" y2="12" />
+                            <line x1="4" x2="20" y1="18" y2="18" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div id="mobile-menu" hidden class="md:hidden border-t border-gray-700 dark:border-slate-800 px-6 py-4">
+                <div class="flex flex-col gap-3 text-base">
+                    <a href="#sobre" class="py-1 text-gray-200 hover:text-blue-300 transition">Sobre</a>
+                    <a href="#habilidades" class="py-1 text-gray-200 hover:text-blue-300 transition">Habilidades</a>
+                    <a href="#projetos" class="py-1 text-gray-200 hover:text-blue-300 transition">Projetos</a>
+                    <a href="#experiencia" class="py-1 text-gray-200 hover:text-blue-300 transition">Experiência</a>
+                    <a href="#contato" class="py-1 text-gray-200 hover:text-blue-300 transition">Contato</a>
                 </div>
             </div>
         </nav>
@@ -64,10 +96,10 @@
             <div
                 class="min-h-screen py-12 flex flex-col-reverse md:flex-row items-center justify-between max-w-4xl mx-auto text-center md:text-left gap-8 md:gap-10 px-6">
                 <div class="flex flex-col gap-4">
-                    <p class="text-2xl font-semibold text-gray-800">Olá, eu sou</p>
-                    <h1 class="text-5xl font-bold text-blue-600">Alex Nunes</h1>
-                    <p class="text-2xl text-blue-500 font-bold">Desenvolvedor Web Júnior | PHP e Laravel</p>
-                    <p class="text-gray-600 font-bold">Desenvolvedor web com foco em PHP e Laravel, experiência profissional
+                    <p class="text-2xl font-semibold text-gray-800 dark:text-slate-100">Olá, eu sou</p>
+                    <h1 class="text-5xl font-bold text-blue-600 dark:text-blue-400">Alex Nunes</h1>
+                    <p class="text-2xl text-blue-500 dark:text-blue-300 font-bold">Desenvolvedor Web Júnior | PHP e Laravel</p>
+                    <p class="text-gray-600 dark:text-slate-300 font-bold">Desenvolvedor web com foco em PHP e Laravel, experiência profissional
                         com sistemas ERP, bancos de dados e suporte técnico. Desenvolvo projetos próprios e estou expandindo
                         meus conhecimentos em Python e inteligência artificial.</p>
                     <div class="flex flex-wrap justify-center md:justify-start gap-4 mt-2">
@@ -75,7 +107,7 @@
                             class="bg-blue-800 text-white px-4 py-3 rounded-md hover:opacity-90 transition hover:scale-105">Ver
                             projetos</a>
                         <a href="#contato"
-                            class="bg-white border-blue-800 text-blue-800 font-bold px-4 py-3 rounded-md border transition hover:opacity-90 hover:scale-105">Entrar
+                            class="bg-white dark:bg-slate-800 border-blue-800 dark:border-blue-400 text-blue-800 dark:text-blue-300 font-bold px-4 py-3 rounded-md border transition hover:opacity-90 hover:scale-105">Entrar
                             em contato</a>
                         <a href="./Docs/Curriculo_Alex_Nunes.pdf" target="_blank" rel="noopener noreferrer"
                             class="bg-blue-800 text-white px-4 py-3 rounded-md hover:opacity-90 transition hover:scale-105">Baixar
@@ -91,10 +123,10 @@
 
         <section class="py-20 scroll-mt-20" id="sobre">
             <div class="max-w-4xl mx-auto px-6 text-center">
-                <h2 class="text-3xl font-bold text-blue-600 mb-4">SOBRE</h2>
-                <div class="max-w-4xl mx-auto px-6 text-center bg-white border rounded-lg p-6">
+                <h2 class="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-4">SOBRE</h2>
+                <div class="max-w-4xl mx-auto px-6 text-center bg-white dark:bg-slate-800/95 border border-gray-300 dark:border-slate-700 rounded-lg p-6">
 
-                    <p class="leading-relaxed text-gray-600">
+                    <p class="leading-relaxed text-gray-600 dark:text-slate-300">
                         Sou desenvolvedor web júnior com foco em PHP e Laravel, graduado
                         em Análise e Desenvolvimento de Sistemas, e com experiência
                         profissional em tecnologia da informação, implantação de sistemas
@@ -102,7 +134,7 @@
                         problemas e desenvolver soluções práticas para necessidades reais.
                     </p>
 
-                    <p class="leading-relaxed text-gray-600 mt-4">
+                    <p class="leading-relaxed text-gray-600 dark:text-slate-300 mt-4">
                         Desenvolvi o <strong>Sistema Gerencial</strong> — aplicação completa com
                         Laravel e MySQL para controle financeiro, backup automático e mais de
                         180 testes automatizados com Pest — além do <strong>Habit Tracker</strong>.
@@ -116,37 +148,37 @@
 
         <section class="py-20 scroll-mt-20" id="habilidades">
             <div class="max-w-4xl mx-auto px-6 ">
-                <h2 class="text-3xl font-bold text-blue-600 mb-4 text-center">HABILIDADES</h2>
+                <h2 class="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-4 text-center">HABILIDADES</h2>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
 
-                    <div class="bg-white border rounded-lg p-6">
-                        <h3 class="text-xl font-semibold text-blue-600 mb-2 text-center">BACK-END</h3>
-                        <ul class="list-disc list-inside text-gray-600">
+                    <div class="bg-white dark:bg-slate-800/95 border border-gray-300 dark:border-slate-700 rounded-lg p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 dark:text-blue-400 mb-2 text-center">BACK-END</h3>
+                        <ul class="list-disc list-inside text-gray-600 dark:text-slate-300">
                             <li>PHP</li>
                             <li>Laravel</li>
                             <li>MySQL</li>
                             <li>Pest / PHPUnit</li>
                         </ul>
                     </div>
-                    <div class="bg-white border rounded-lg p-6">
-                        <h3 class="text-xl font-semibold text-blue-600 mb-2 text-center">FRONT-END</h3>
-                        <ul class="list-disc list-inside text-gray-600">
+                    <div class="bg-white dark:bg-slate-800/95 border border-gray-300 dark:border-slate-700 rounded-lg p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 dark:text-blue-400 mb-2 text-center">FRONT-END</h3>
+                        <ul class="list-disc list-inside text-gray-600 dark:text-slate-300">
                             <li>HTML</li>
                             <li>Blade</li>
                             <li>Tailwind CSS</li>
                         </ul>
                     </div>
-                    <div class="bg-white border rounded-lg p-6">
-                        <h3 class="text-xl font-semibold text-blue-600 mb-2 text-center ">FERRAMENTAS</h3>
-                        <ul class="list-disc list-inside text-gray-600">
+                    <div class="bg-white dark:bg-slate-800/95 border border-gray-300 dark:border-slate-700 rounded-lg p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 dark:text-blue-400 mb-2 text-center ">FERRAMENTAS</h3>
+                        <ul class="list-disc list-inside text-gray-600 dark:text-slate-300">
                             <li>Git</li>
                             <li>GitHub</li>
                             <li>VS Code</li>
                         </ul>
                     </div>
-                    <div class="bg-white border rounded-lg p-6">
-                        <h3 class="text-xl font-semibold text-blue-600 mb-2 text-center">EM EVOLUÇÃO</h3>
-                        <ul class="list-disc list-inside text-gray-600">
+                    <div class="bg-white dark:bg-slate-800/95 border border-gray-300 dark:border-slate-700 rounded-lg p-6">
+                        <h3 class="text-xl font-semibold text-blue-600 dark:text-blue-400 mb-2 text-center">EM EVOLUÇÃO</h3>
+                        <ul class="list-disc list-inside text-gray-600 dark:text-slate-300">
                             <li>Python</li>
                             <li>Agentes de IA</li>
                             <li>Machine Learning</li>
@@ -160,28 +192,28 @@
 
         <section class="py-20 scroll-mt-20" id="projetos">
             <div class="max-w-4xl mx-auto px-6 ">
-                <h2 class="text-3xl font-bold text-blue-600 mb-4 text-center">PROJETOS</h2>
+                <h2 class="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-4 text-center">PROJETOS</h2>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <!-- Card Sistema Gerencial -->
-                    <div class="bg-white border rounded-lg p-6 sm:col-span-2">
+                    <div class="bg-white dark:bg-slate-800/95 border border-gray-300 dark:border-slate-700 rounded-lg p-6 sm:col-span-2">
                         <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
                             <div class="md:col-span-7 flex flex-col h-full">
                                 <div class="flex flex-wrap items-center gap-3 mb-3">
-                                    <h3 class="text-xl font-semibold text-blue-600">SISTEMA GERENCIAL</h3>
-                                    <span class="text-xs font-semibold text-green-800 bg-green-50 border border-green-200 px-2.5 py-0.5 rounded-full">Concluído</span>
+                                    <h3 class="text-xl font-semibold text-blue-600 dark:text-blue-400">SISTEMA GERENCIAL</h3>
+                                    <span class="text-xs font-semibold text-green-800 dark:text-green-300 bg-green-50 dark:bg-green-950/60 border border-green-200 dark:border-green-800 px-2.5 py-0.5 rounded-full">Concluído</span>
                                 </div>
 
-                                <p class="text-gray-600">Sistema de gestão para uso local no Windows, com controle de vendas e metas, notas fiscais e contas a pagar, backup automático do banco de dados e tema claro/escuro. Desenvolvido com Laravel e MySQL, com mais de 180 testes automatizados e pacote de entrega com PHP e MySQL portáteis. Os dados exibidos nas imagens são fictícios, de demonstração.</p>
+                                <p class="text-gray-600 dark:text-slate-300">Sistema de gestão para uso local no Windows, com controle de vendas e metas, notas fiscais e contas a pagar, backup automático do banco de dados e tema claro/escuro. Desenvolvido com Laravel e MySQL, com mais de 180 testes automatizados e pacote de entrega com PHP e MySQL portáteis. Os dados exibidos nas imagens são fictícios, de demonstração.</p>
 
                                 <div class="mt-auto pt-4">
                                     <ul class="mb-6 flex flex-wrap gap-2 text-base">
-                                        <li class="px-3 py-1 rounded-full border">PHP</li>
-                                        <li class="px-3 py-1 rounded-full border">Laravel</li>
-                                        <li class="px-3 py-1 rounded-full border">MySQL</li>
-                                        <li class="px-3 py-1 rounded-full border">Blade</li>
-                                        <li class="px-3 py-1 rounded-full border">Tailwind CSS</li>
-                                        <li class="px-3 py-1 rounded-full border">Pest</li>
+                                        <li class="px-3 py-1 rounded-full border border-gray-300 dark:border-slate-600 dark:text-slate-200">PHP</li>
+                                        <li class="px-3 py-1 rounded-full border border-gray-300 dark:border-slate-600 dark:text-slate-200">Laravel</li>
+                                        <li class="px-3 py-1 rounded-full border border-gray-300 dark:border-slate-600 dark:text-slate-200">MySQL</li>
+                                        <li class="px-3 py-1 rounded-full border border-gray-300 dark:border-slate-600 dark:text-slate-200">Blade</li>
+                                        <li class="px-3 py-1 rounded-full border border-gray-300 dark:border-slate-600 dark:text-slate-200">Tailwind CSS</li>
+                                        <li class="px-3 py-1 rounded-full border border-gray-300 dark:border-slate-600 dark:text-slate-200">Pest</li>
                                     </ul>
 
                                     <a href="https://github.com/Alexdanielofc/Site_Gerencial" target="_blank"
@@ -196,7 +228,7 @@
                                 <button type="button" data-project="sistema-gerencial"
                                     aria-label="Visualizar as 3 telas do Sistema Gerencial"
                                     aria-haspopup="dialog" aria-controls="project-preview"
-                                    class="preview-trigger group relative block w-full overflow-hidden rounded-lg border bg-gray-50 shadow-sm hover:border-blue-500 hover:shadow-md transition cursor-pointer">
+                                    class="preview-trigger group relative block w-full overflow-hidden rounded-lg border border-gray-300 dark:border-slate-700 bg-gray-50 dark:bg-slate-900 shadow-sm hover:border-blue-500 dark:hover:border-blue-400 hover:shadow-md transition cursor-pointer">
                                     <img src="./images/sistema-gerencial/inicio.webp"
                                         alt="Miniatura do painel de controle do Sistema Gerencial"
                                         width="664" height="536" loading="lazy" decoding="async"
@@ -217,24 +249,24 @@
                     </div>
 
                     <!-- Card Habit Tracker -->
-                    <div class="bg-white border rounded-lg p-6 flex flex-col h-full">
+                    <div class="bg-white dark:bg-slate-800/95 border border-gray-300 dark:border-slate-700 rounded-lg p-6 flex flex-col h-full">
                         <div class="flex items-start justify-between gap-2 mb-3">
-                            <h3 class="text-xl font-semibold text-blue-600">HABIT TRACKER</h3>
-                            <span class="shrink-0 text-xs font-semibold text-green-800 bg-green-50 border border-green-200 px-2.5 py-0.5 rounded-full">Concluído</span>
+                            <h3 class="text-xl font-semibold text-blue-600 dark:text-blue-400">HABIT TRACKER</h3>
+                            <span class="shrink-0 text-xs font-semibold text-green-800 dark:text-green-300 bg-green-50 dark:bg-green-950/60 border border-green-200 dark:border-green-800 px-2.5 py-0.5 rounded-full">Concluído</span>
                         </div>
 
-                        <p class="text-gray-600">Aplicação web desenvolvida com Laravel e MySQL para acompanhamento de
+                        <p class="text-gray-600 dark:text-slate-300">Aplicação web desenvolvida com Laravel e MySQL para acompanhamento de
                             hábitos. Projeto criado para consolidar conhecimentos em desenvolvimento backend,
                             gerenciamento de dados e construção de aplicações web.</p>
 
                         <div class="mt-auto">
                             <!-- Lista de habilidades do habit tracker -->
                             <ul class="mt-4 mb-6 flex flex-wrap gap-2 text-base">
-                                <li class="px-3 py-1 rounded-full border">PHP</li>
-                                <li class="px-3 py-1 rounded-full border">Laravel</li>
-                                <li class="px-3 py-1 rounded-full border">MySQL</li>
-                                <li class="px-3 py-1 rounded-full border">Blade</li>
-                                <li class="px-3 py-1 rounded-full border">Tailwind CSS</li>
+                                <li class="px-3 py-1 rounded-full border border-gray-300 dark:border-slate-600 dark:text-slate-200">PHP</li>
+                                <li class="px-3 py-1 rounded-full border border-gray-300 dark:border-slate-600 dark:text-slate-200">Laravel</li>
+                                <li class="px-3 py-1 rounded-full border border-gray-300 dark:border-slate-600 dark:text-slate-200">MySQL</li>
+                                <li class="px-3 py-1 rounded-full border border-gray-300 dark:border-slate-600 dark:text-slate-200">Blade</li>
+                                <li class="px-3 py-1 rounded-full border border-gray-300 dark:border-slate-600 dark:text-slate-200">Tailwind CSS</li>
                             </ul>
 
                             <!-- Botoes habit tracker -->
@@ -242,7 +274,7 @@
                                 <button type="button" data-project="habit-tracker"
                                     aria-label="Visualizar as 3 telas do Habit Tracker"
                                     aria-haspopup="dialog" aria-controls="project-preview"
-                                    class="preview-trigger inline-flex items-center justify-center gap-2 border border-blue-800 text-blue-800 font-semibold px-3 py-2.5 rounded-md hover:bg-blue-50 transition cursor-pointer">
+                                    class="preview-trigger inline-flex items-center justify-center gap-2 border border-blue-800 dark:border-blue-400 text-blue-800 dark:text-blue-300 font-semibold px-3 py-2.5 rounded-md hover:bg-blue-50 dark:hover:bg-slate-700 transition cursor-pointer">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                                         fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                                         stroke-linejoin="round" aria-hidden="true">
@@ -262,22 +294,22 @@
                     </div>
 
                     <!-- Card Portifolio -->
-                    <div class="bg-white border rounded-lg p-6 flex flex-col h-full">
+                    <div class="bg-white dark:bg-slate-800/95 border border-gray-300 dark:border-slate-700 rounded-lg p-6 flex flex-col h-full">
                         <div class="flex items-start justify-between gap-2 mb-3">
-                            <h3 class="text-xl font-semibold text-blue-600">PORTIFÓLIO PESSOAL</h3>
-                            <span class="shrink-0 text-xs font-semibold text-green-800 bg-green-50 border border-green-200 px-2.5 py-0.5 rounded-full">Concluído</span>
+                            <h3 class="text-xl font-semibold text-blue-600 dark:text-blue-400">PORTIFÓLIO PESSOAL</h3>
+                            <span class="shrink-0 text-xs font-semibold text-green-800 dark:text-green-300 bg-green-50 dark:bg-green-950/60 border border-green-200 dark:border-green-800 px-2.5 py-0.5 rounded-full">Concluído</span>
                         </div>
 
-                        <p class="text-gray-600">Este site: portfólio estático e responsivo, feito com HTML e Tailwind
+                        <p class="text-gray-600 dark:text-slate-300">Este site: portfólio estático e responsivo, feito com HTML e Tailwind
                             CSS e publicado no GitHub Pages.</p>
 
                         <div class="mt-auto">
                             <!-- Lista de habilidades Portifolio -->
                             <ul class="mt-4 mb-6 flex flex-wrap gap-2 text-base">
-                                <li class="px-3 py-1 rounded-full border">HTML</li>
-                                <li class="px-3 py-1 rounded-full border">Tailwind CSS</li>
-                                <li class="px-3 py-1 rounded-full border">JavaScript</li>
-                                <li class="px-3 py-1 rounded-full border">GitHub Pages</li>
+                                <li class="px-3 py-1 rounded-full border border-gray-300 dark:border-slate-600 dark:text-slate-200">HTML</li>
+                                <li class="px-3 py-1 rounded-full border border-gray-300 dark:border-slate-600 dark:text-slate-200">Tailwind CSS</li>
+                                <li class="px-3 py-1 rounded-full border border-gray-300 dark:border-slate-600 dark:text-slate-200">JavaScript</li>
+                                <li class="px-3 py-1 rounded-full border border-gray-300 dark:border-slate-600 dark:text-slate-200">GitHub Pages</li>
                             </ul>
 
                             <!-- Botoes Portifolio -->
@@ -285,7 +317,7 @@
                                 <button type="button" data-project="portifolio"
                                     aria-label="Visualizar as 3 telas do Portfólio"
                                     aria-haspopup="dialog" aria-controls="project-preview"
-                                    class="preview-trigger inline-flex items-center justify-center gap-2 border border-blue-800 text-blue-800 font-semibold px-3 py-2.5 rounded-md hover:bg-blue-50 transition cursor-pointer">
+                                    class="preview-trigger inline-flex items-center justify-center gap-2 border border-blue-800 dark:border-blue-400 text-blue-800 dark:text-blue-300 font-semibold px-3 py-2.5 rounded-md hover:bg-blue-50 dark:hover:bg-slate-700 transition cursor-pointer">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24"
                                         fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
                                         stroke-linejoin="round" aria-hidden="true">
@@ -305,47 +337,47 @@
                     </div>
 
                     <!-- Card Agente de IA -->
-                    <div class="bg-white border-2 border-dashed border-slate-500 rounded-lg flex flex-col h-full p-6">
+                    <div class="bg-white dark:bg-slate-800/80 border-2 border-dashed border-slate-500 dark:border-slate-500 rounded-lg flex flex-col h-full p-6">
                         <div class="flex items-start justify-between gap-2 mb-3">
-                            <h3 class="text-xl font-semibold text-blue-600">AGENTE DE IA</h3>
-                            <span class="shrink-0 text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Em andamento</span>
+                            <h3 class="text-xl font-semibold text-blue-600 dark:text-blue-400">AGENTE DE IA</h3>
+                            <span class="shrink-0 text-xs font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 px-2.5 py-0.5 rounded-full">Em andamento</span>
                         </div>
-                        <p class="text-gray-600">Agente de IA em Python com engenharia de prompt. Projeto em
+                        <p class="text-gray-600 dark:text-slate-300">Agente de IA em Python com engenharia de prompt. Projeto em
                             desenvolvimento.</p>
 
                         <div class="mt-auto">
                             <!-- Lista de habilidades do agente de IA -->
                             <ul class="mt-4 mb-6 flex flex-wrap gap-2 text-base">
-                                <li class="px-3 py-1 rounded-full border">Python</li>
-                                <li class="px-3 py-1 rounded-full border">Engenharia de Prompt</li>
+                                <li class="px-3 py-1 rounded-full border border-gray-300 dark:border-slate-600 dark:text-slate-200">Python</li>
+                                <li class="px-3 py-1 rounded-full border border-gray-300 dark:border-slate-600 dark:text-slate-200">Engenharia de Prompt</li>
                             </ul>
 
                             <!-- Status agente de IA -->
-                            <p class="justify-center flex border border-amber-200 bg-amber-50 text-amber-800 text-sm font-medium px-4 py-2.5 rounded-md">
+                            <p class="justify-center flex border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 text-sm font-medium px-4 py-2.5 rounded-md">
                                 Repositório em breve
                             </p>
                         </div>
                     </div>
 
                     <!-- Card Link na bio -->
-                    <div class="bg-white border-2 border-dashed border-slate-500 rounded-lg flex flex-col h-full p-6">
+                    <div class="bg-white dark:bg-slate-800/80 border-2 border-dashed border-slate-500 dark:border-slate-500 rounded-lg flex flex-col h-full p-6">
                         <div class="flex items-start justify-between gap-2 mb-3">
-                            <h3 class="text-xl font-semibold text-blue-600">LINK NA BIO</h3>
-                            <span class="shrink-0 text-xs font-semibold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Em andamento</span>
+                            <h3 class="text-xl font-semibold text-blue-600 dark:text-blue-400">LINK NA BIO</h3>
+                            <span class="shrink-0 text-xs font-semibold text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 px-2.5 py-0.5 rounded-full">Em andamento</span>
                         </div>
-                        <p class="text-gray-600">Página de links no estilo "link na bio", feita em PHP puro, com cartões
+                        <p class="text-gray-600 dark:text-slate-300">Página de links no estilo "link na bio", feita em PHP puro, com cartões
                             de links ativos, tela de administração e formulário para adicionar links.</p>
 
                         <div class="mt-auto">
                             <!-- Lista de habilidades Link na Bio -->
                             <ul class="mt-4 mb-6 flex flex-wrap gap-2 text-base">
-                                <li class="px-3 py-1 rounded-full border">PHP</li>
-                                <li class="px-3 py-1 rounded-full border">HTML</li>
-                                <li class="px-3 py-1 rounded-full border">CSS</li>
+                                <li class="px-3 py-1 rounded-full border border-gray-300 dark:border-slate-600 dark:text-slate-200">PHP</li>
+                                <li class="px-3 py-1 rounded-full border border-gray-300 dark:border-slate-600 dark:text-slate-200">HTML</li>
+                                <li class="px-3 py-1 rounded-full border border-gray-300 dark:border-slate-600 dark:text-slate-200">CSS</li>
                             </ul>
 
                             <!-- Status Link na Bio -->
-                            <p class="justify-center flex border border-amber-200 bg-amber-50 text-amber-800 text-sm font-medium px-4 py-2.5 rounded-md">
+                            <p class="justify-center flex border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 text-sm font-medium px-4 py-2.5 rounded-md">
                                 Repositório em breve
                             </p>
                         </div>
@@ -356,20 +388,20 @@
 
         <section class="py-20 scroll-mt-20" id="experiencia">
             <div class="max-w-4xl mx-auto px-6">
-                <h2 class="text-3xl font-bold text-blue-600 mb-6 text-center">EXPERIÊNCIA E FORMAÇÃO</h2>
+                <h2 class="text-3xl font-bold text-blue-600 dark:text-blue-400 mb-6 text-center">EXPERIÊNCIA E FORMAÇÃO</h2>
 
-                <div class="relative border-l-2 border-blue-200 ml-3 pl-6 space-y-6">
+                <div class="relative border-l-2 border-blue-200 dark:border-slate-700 ml-3 pl-6 space-y-6">
 
                     <!-- Experiencia ERP -->
-                    <article class="relative bg-white border rounded-lg p-6">
-                        <span class="absolute -left-[34px] top-7 w-4 h-4 rounded-full bg-blue-600 border-4 border-white"
+                    <article class="relative bg-white dark:bg-slate-800/95 border border-gray-300 dark:border-slate-700 rounded-lg p-6">
+                        <span class="absolute -left-[34px] top-7 w-4 h-4 rounded-full bg-blue-600 dark:bg-blue-500 border-4 border-white dark:border-slate-900"
                             aria-hidden="true"></span>
                         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-2">
-                            <h3 class="text-xl font-semibold text-blue-600">Empresas de Sistemas ERP — Flypper Sistemas, Zoom Tecnologias e AM Sistemas</h3>
-                            <span class="self-start shrink-0 text-sm font-medium text-blue-800 bg-blue-50 border border-blue-200 px-3 py-0.5 rounded-full">Experiência Profissional</span>
+                            <h3 class="text-xl font-semibold text-blue-600 dark:text-blue-400">Empresas de Sistemas ERP — Flypper Sistemas, Zoom Tecnologias e AM Sistemas</h3>
+                            <span class="self-start shrink-0 text-sm font-medium text-blue-800 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 px-3 py-0.5 rounded-full">Experiência Profissional</span>
                         </div>
-                        <p class="font-medium text-gray-800 mb-3">Técnico de Informática / Representante Comercial</p>
-                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                        <p class="font-medium text-gray-800 dark:text-slate-100 mb-3">Técnico de Informática / Representante Comercial</p>
+                        <ul class="list-disc list-inside text-gray-600 dark:text-slate-300 space-y-1">
                             <li>Suporte técnico e treinamento presencial e remoto para usuários de sistemas ERP.</li>
                             <li>Consultas e manipulação de dados em banco de dados para análise e resolução de problemas.</li>
                             <li>Apoio a vendas, relacionamento com clientes e rotinas administrativas.</li>
@@ -377,15 +409,15 @@
                     </article>
 
                     <!-- Experiencia WN Telecom -->
-                    <article class="relative bg-white border rounded-lg p-6">
-                        <span class="absolute -left-[34px] top-7 w-4 h-4 rounded-full bg-blue-600 border-4 border-white"
+                    <article class="relative bg-white dark:bg-slate-800/95 border border-gray-300 dark:border-slate-700 rounded-lg p-6">
+                        <span class="absolute -left-[34px] top-7 w-4 h-4 rounded-full bg-blue-600 dark:bg-blue-500 border-4 border-white dark:border-slate-900"
                             aria-hidden="true"></span>
                         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-2">
-                            <h3 class="text-xl font-semibold text-blue-600">WN Telecom</h3>
-                            <span class="self-start shrink-0 text-sm font-medium text-blue-800 bg-blue-50 border border-blue-200 px-3 py-0.5 rounded-full">Experiência Profissional</span>
+                            <h3 class="text-xl font-semibold text-blue-600 dark:text-blue-400">WN Telecom</h3>
+                            <span class="self-start shrink-0 text-sm font-medium text-blue-800 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 px-3 py-0.5 rounded-full">Experiência Profissional</span>
                         </div>
-                        <p class="font-medium text-gray-800 mb-3">Técnico de Informática</p>
-                        <ul class="list-disc list-inside text-gray-600 space-y-1">
+                        <p class="font-medium text-gray-800 dark:text-slate-100 mb-3">Técnico de Informática</p>
+                        <ul class="list-disc list-inside text-gray-600 dark:text-slate-300 space-y-1">
                             <li>Manutenção preventiva e corretiva de equipamentos, presencial e remotamente.</li>
                             <li>Configuração e suporte a redes internas e equipamentos de infraestrutura.</li>
                             <li>Configuração e manutenção de PABX físico e em nuvem, além de telefonia analógica e IP.</li>
@@ -393,14 +425,14 @@
                     </article>
 
                     <!-- Formacao ADS -->
-                    <article class="relative bg-white border rounded-lg p-6">
-                        <span class="absolute -left-[34px] top-7 w-4 h-4 rounded-full bg-blue-600 border-4 border-white"
+                    <article class="relative bg-white dark:bg-slate-800/95 border border-gray-300 dark:border-slate-700 rounded-lg p-6">
+                        <span class="absolute -left-[34px] top-7 w-4 h-4 rounded-full bg-blue-600 dark:bg-blue-500 border-4 border-white dark:border-slate-900"
                             aria-hidden="true"></span>
                         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 mb-2">
-                            <h3 class="text-xl font-semibold text-blue-600">Superior de Tecnologia em Análise e Desenvolvimento de Sistemas</h3>
-                            <span class="self-start shrink-0 text-sm font-medium text-green-800 bg-green-50 border border-green-200 px-3 py-0.5 rounded-full">Concluído em 2026</span>
+                            <h3 class="text-xl font-semibold text-blue-600 dark:text-blue-400">Superior de Tecnologia em Análise e Desenvolvimento de Sistemas</h3>
+                            <span class="self-start shrink-0 text-sm font-medium text-green-800 dark:text-green-300 bg-green-50 dark:bg-green-950/60 border border-green-200 dark:border-green-800 px-3 py-0.5 rounded-full">Concluído em 2026</span>
                         </div>
-                        <p class="font-medium text-gray-800">Universidade Cesumar (UniCesumar)</p>
+                        <p class="font-medium text-gray-800 dark:text-slate-100">Universidade Cesumar (UniCesumar)</p>
                     </article>
 
                 </div>
@@ -409,7 +441,7 @@
 
     </main>
 
-    <footer class="bg-gray-800 text-white py-20 scroll-mt-20" id="contato">
+    <footer class="bg-gray-800 dark:bg-slate-950 dark:border-t dark:border-slate-800 text-white py-20 scroll-mt-20" id="contato">
         <div class="max-w-4xl mx-auto px-6">
             <h2 class="text-4xl font-bold text-white mb-4 text-center">Contato</h2>
             <p class="text-2xl text-gray-300 text-center">Vamos conversar sobre tecnologia?<br> Estou aberto a
@@ -437,16 +469,16 @@
         </div>
     </footer>
     <dialog id="project-preview"
-        class="m-auto w-[calc(100%-1.5rem)] sm:w-[calc(100%-3rem)] max-w-5xl max-h-[92vh] rounded-xl p-0 shadow-2xl backdrop:bg-black/65"
+        class="m-auto w-[calc(100%-1.5rem)] sm:w-[calc(100%-3rem)] max-w-5xl max-h-[92vh] rounded-xl bg-white dark:bg-slate-800 dark:text-slate-100 dark:border dark:border-slate-700 p-0 shadow-2xl backdrop:bg-black/75"
         aria-labelledby="preview-title">
         <div class="p-4 sm:p-6">
 
             <div class="flex items-center justify-between gap-4 mb-4">
-                <h2 id="preview-title" class="text-2xl font-bold text-blue-600">
+                <h2 id="preview-title" class="text-2xl font-bold text-blue-600 dark:text-blue-400">
                     Prévia do projeto
                 </h2>
 
-                <button type="button" id="close-preview" class="text-3xl leading-none text-gray-500 hover:text-gray-900 cursor-pointer"
+                <button type="button" id="close-preview" class="text-3xl leading-none text-gray-500 hover:text-gray-900 dark:text-slate-400 dark:hover:text-white cursor-pointer"
                     aria-label="Fechar prévia">
                     &times;
                 </button>
@@ -454,25 +486,25 @@
 
             <figure>
                 <a id="preview-link" href="#" target="_blank" rel="noopener" title="Abrir imagem em tamanho original (nova aba)"
-                    class="flex items-center justify-center w-full h-[54vh] sm:h-[66vh] rounded-lg border bg-gray-100 overflow-hidden touch-pan-y">
+                    class="flex items-center justify-center w-full h-[54vh] sm:h-[66vh] rounded-lg border border-gray-300 dark:border-slate-700 bg-gray-100 dark:bg-slate-900 overflow-hidden touch-pan-y">
                     <img id="preview-image" src="" alt="" draggable="false" class="w-full h-full object-contain">
                     <span class="sr-only">Abre a imagem em tamanho original em nova aba</span>
                 </a>
-                <figcaption id="preview-caption" class="mt-3 text-center text-sm text-gray-600"></figcaption>
+                <figcaption id="preview-caption" class="mt-3 text-center text-sm text-gray-600 dark:text-slate-300"></figcaption>
             </figure>
 
             <p id="preview-status" class="sr-only" aria-live="polite"></p>
 
             <div id="preview-controls" class="mt-4 flex items-center justify-between gap-4">
-                <button type="button" id="preview-prev" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded-md border text-2xl text-blue-800 hover:bg-blue-50 transition" aria-label="Imagem anterior">&lsaquo;</button>
-                <p id="preview-counter" class="text-sm text-gray-600"></p>
-                <button type="button" id="preview-next" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded-md border text-2xl text-blue-800 hover:bg-blue-50 transition" aria-label="Próxima imagem">&rsaquo;</button>
+                <button type="button" id="preview-prev" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded-md border border-gray-300 dark:border-slate-600 text-2xl text-blue-800 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-slate-700 transition" aria-label="Imagem anterior">&lsaquo;</button>
+                <p id="preview-counter" class="text-sm text-gray-600 dark:text-slate-300"></p>
+                <button type="button" id="preview-next" class="inline-flex items-center justify-center min-w-11 min-h-11 rounded-md border border-gray-300 dark:border-slate-600 text-2xl text-blue-800 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-slate-700 transition" aria-label="Próxima imagem">&rsaquo;</button>
             </div>
 
         </div>
     </dialog>
 
-    <script src="./script.js?v=2" defer></script>
+    <script src="./script.js?v=3" defer></script>
 </body>
 
 </html>
