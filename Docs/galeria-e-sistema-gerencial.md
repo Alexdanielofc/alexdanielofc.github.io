@@ -1,7 +1,7 @@
 # Galeria de prévias e card "Sistema Gerencial"
 
 ## Como adicionar um novo projeto com galeria
-1. Coloque as imagens (em `.webp`, largura máx. 1400px) em `images/<projeto>/`.
+1. Coloque as imagens (em `.webp` *lossless*, largura recomendada `1600px–1700px`) em `images/<projeto>/`.
 2. Em `script.js`, adicione uma entrada em `projects` com `title`, e para cada imagem `src`, `alt` e `caption`, todos em `{ pt, en }`.
 3. No `index.html` e no `en/index.html`, crie o card com um botão `class="preview-trigger"` e `data-project="<chave-do-projeto>"`.
 4. Rode `npm run build` (o GitHub Pages não compila o Tailwind; `dist/output.css` precisa ir versionado) e, se alterar a estrutura do DOM/CSS, incremente o sufixo de cache (`?v=...`) nas tags `<link>` e `<script>`.
