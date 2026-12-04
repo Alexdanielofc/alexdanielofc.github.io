@@ -11,6 +11,7 @@
    - O botão `#theme-toggle` alterna `.dark` no `<html>`, persiste `"dark"` ou `"light"` em `localStorage` (compartilhado entre `/` e `/en/`) e sincroniza `aria-pressed`.
    - Os ícones de Lua (`block dark:hidden`) e Sol (`hidden dark:block`) alternam via CSS puro.
 
-## Como funciona o Menu Mobile
+## Design da Navbar e Menu Mobile
+- A barra superior utiliza fundo escuro translúcido nos dois temas (`bg-slate-900/88 dark:bg-slate-950/88 backdrop-blur-md`), assinatura `<AlexNunes />`, divisor vertical e uma cápsula integrada unindo o alternador de tema (`#theme-toggle`) e o seletor de idioma (`EN` / `PT`).
 - Em telas `< 768px` (`md:hidden`), os links de navegação ficam recolhidos em `<div id="mobile-menu" hidden>` e são controlados pelo botão `#menu-toggle` (`aria-expanded` + `aria-controls="mobile-menu"`).
 - Ao clicar em qualquer link interno do menu mobile, o painel fecha automaticamente (`mobileMenu.hidden = true` e `aria-expanded="false"`).
