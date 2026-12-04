@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <title>404 — Página não encontrada | Alex Nunes</title>
+    <link rel="preload" href="/fonts/ibm-plex-sans-latin-400-700.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/dist/output.css?v=5">
+    <link rel="icon" type="image/png" href="/images/icone.png">
+    <script>
+        if (localStorage.getItem("theme") === "dark" || (!localStorage.getItem("theme") && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.classList.add("dark");
+        }
+    </script>
+</head>
+
+<body class="text-lg text-gray-900 dark:text-slate-100 min-h-screen flex flex-col justify-between">
+    <header>
+        <nav class="bg-gray-800 dark:bg-slate-950 dark:border-b dark:border-slate-800">
+            <div class="max-w-5xl mx-auto px-6 py-3.5 flex justify-between items-center">
+                <a href="/" class="text-xl sm:text-2xl font-bold text-gray-200 hover:text-blue-300 transition">AN</a>
+                <a href="/" class="text-sm font-medium text-gray-300 hover:text-blue-300 transition">alexdanielofc.github.io</a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-6 py-16">
+        <div class="max-w-xl w-full bg-white dark:bg-slate-800/95 border border-gray-300 dark:border-slate-700 rounded-xl p-8 text-center shadow-lg">
+            <p class="text-6xl font-bold text-blue-600 dark:text-blue-400 mb-3">404</p>
+            <h1 class="text-2xl font-bold text-gray-800 dark:text-slate-100 mb-2">Página não encontrada</h1>
+            <p class="text-base text-gray-600 dark:text-slate-300 mb-6">
+                O endereço que você tentou acessar não existe ou foi movido.<br>
+                <span class="text-sm text-gray-500 dark:text-slate-400" lang="en">The page you requested could not be found.</span>
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center gap-3">
+                <a href="/"
+                    class="inline-flex items-center justify-center bg-blue-800 hover:bg-blue-700 text-white font-medium px-5 py-2.5 rounded-md transition">
+                    Voltar ao início (PT)
+                </a>
+                <a href="/en/" lang="en"
+                    class="inline-flex items-center justify-center bg-white dark:bg-slate-900 border border-blue-800 dark:border-blue-400 text-blue-800 dark:text-blue-300 font-medium px-5 py-2.5 rounded-md hover:bg-blue-50 dark:hover:bg-slate-800 transition">
+                    Go to Home (EN)
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 dark:bg-slate-950 dark:border-t dark:border-slate-800 text-gray-400 text-sm py-6 text-center px-6">
+        Alex Nunes — Desenvolvedor Web | PHP &amp; Laravel
+    </footer>
+</body>
+
+</html>
