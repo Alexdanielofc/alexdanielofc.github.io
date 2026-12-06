@@ -43,6 +43,45 @@ const projects = {
         ]
     },
 
+    "olimpo-discord": {
+        title: { pt: "Monte Olimpo — Comunidade Discord", en: "Mount Olympus — Discord Community" },
+        images: [
+            {
+                src: imageBase + "olimpo-discord/zeus-hero.webp",
+                alt: {
+                    pt: "Tela inicial do site Monte Olimpo no domínio de Zeus com brasão dourado e indicadores da comunidade",
+                    en: "Mount Olympus home screen in Zeus domain with golden crest and community metrics"
+                },
+                caption: {
+                    pt: "Apresentação no domínio de Zeus (dados demonstrativos)",
+                    en: "Hero section in Zeus domain (demo data)"
+                }
+            },
+            {
+                src: imageBase + "olimpo-discord/hades-panteao.webp",
+                alt: {
+                    pt: "Seção Panteão e Jornada de Ascensão alternada para o domínio roxo de Hades",
+                    en: "Pantheon and Ascension Journey section switched to the purple Hades domain"
+                },
+                caption: {
+                    pt: "Alternância temática para o domínio de Hades e hierarquia interativa",
+                    en: "Thematic switch to Hades domain and interactive hierarchy"
+                }
+            },
+            {
+                src: imageBase + "olimpo-discord/arena-ao-vivo.webp",
+                alt: {
+                    pt: "Painel ao vivo integrado à API do Discord exibindo templos de voz e membros fictícios",
+                    en: "Live status panel integrated with the Discord API showing voice channels and fictitious demo members"
+                },
+                caption: {
+                    pt: "Painel ao vivo com API do Discord (dados fictícios sanitizados)",
+                    en: "Live Discord API status panel (sanitized demo data)"
+                }
+            }
+        ]
+    },
+
     "habit-tracker": {
         title: { pt: "Habit Tracker", en: "Habit Tracker" },
         images: [
@@ -325,5 +364,35 @@ if (copyEmailButton && copyEmailLabel) {
         resetCopyTimer = setTimeout(() => {
             setCopiedVisualState(false);
         }, 2000);
+    });
+}
+
+// Botão para expandir/recolher os demais projetos além dos 4 principais.
+const toggleProjectsButton = document.querySelector("#toggle-projects");
+const toggleProjectsLabel = document.querySelector("#toggle-projects-label");
+const toggleProjectsIcon = document.querySelector("#toggle-projects-icon");
+const extraProjectsContainer = document.querySelector("#extra-projects");
+
+if (toggleProjectsButton && extraProjectsContainer) {
+    const moreBaseLabel = toggleProjectsButton.dataset.moreLabel || "Mostrar todos os projetos";
+    const lessLabel = toggleProjectsButton.dataset.lessLabel || "Mostrar menos projetos";
+    const getMoreLabel = () => `${moreBaseLabel} (${extraProjectsContainer.children.length})`;
+
+    if (toggleProjectsLabel) {
+        toggleProjectsLabel.textContent = getMoreLabel();
+    }
+
+    toggleProjectsButton.addEventListener("click", () => {
+        const willExpand = extraProjectsContainer.hidden;
+        extraProjectsContainer.hidden = !willExpand;
+        toggleProjectsButton.setAttribute("aria-expanded", String(willExpand));
+
+        if (toggleProjectsLabel) {
+            toggleProjectsLabel.textContent = willExpand ? lessLabel : getMoreLabel();
+        }
+
+        if (toggleProjectsIcon) {
+            toggleProjectsIcon.classList.toggle("rotate-180", willExpand);
+        }
     });
 }
