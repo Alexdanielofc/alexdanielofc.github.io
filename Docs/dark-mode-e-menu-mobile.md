@@ -15,3 +15,7 @@
 - A barra superior utiliza fundo escuro translúcido nos dois temas (`bg-slate-900/88 dark:bg-slate-950/88 backdrop-blur-md`), assinatura `<AlexNunes />`, divisor vertical e uma cápsula integrada unindo o alternador de tema (`#theme-toggle`) e o seletor de idioma (`EN` / `PT`).
 - Em telas `< 768px` (`md:hidden`), os links de navegação ficam recolhidos em `<div id="mobile-menu" hidden>` e são controlados pelo botão `#menu-toggle` (`aria-expanded` + `aria-controls="mobile-menu"`).
 - Ao clicar em qualquer link interno do menu mobile, o painel fecha automaticamente (`mobileMenu.hidden = true` e `aria-expanded="false"`).
+
+## Cabeçalhos de Seção e Grade de Stack
+- Os títulos principais (`<h2>`) de uma única palavra (`SOBRE`, `STACK`, `PROJETOS` e `TRAJETÓRIA` / `ABOUT`, `STACK`, `PROJECTS` e `JOURNEY`) dividem a palavra em duas cores seguindo a identidade de `AlexNunes` (`text-slate-900 dark:text-white` na primeira metade + `text-blue-600 dark:text-blue-400` na segunda metade), usando `.sr-only` + `aria-hidden="true"` para preservar leitura contínua em leitores de tela.
+- A seção `Stack` organiza os 4 grupos (`Back-end`, `Front-end`, `Ferramentas` e `Em evolução`) com ícones vetoriais inline, subtítulo descritivo e chips interativos.

@@ -8,10 +8,10 @@ Portfólio profissional bilíngue (PT-BR e EN) de **Alex Nunes**, desenvolvedor 
 ## Seções
 
 - **Apresentação:** Hero responsivo com acesso rápido aos projetos, contato e download de currículo em PDF (PT/EN).
-- **Sobre mim:** Trajetória profissional em sistemas ERP, bancos de dados e desenvolvimento web.
-- **Habilidades:** Back-end (`PHP`, `Laravel`, `MySQL`, `Pest / PHPUnit`), Front-end (`HTML`, `Blade`, `Tailwind CSS`), Ferramentas e IA.
-- **Projetos:** Vitrine interativa com galeria em `<dialog>` nativo (teclado, botões e *swipe* mobile) e selos de status.
-- **Experiência e Formação:** Linha do tempo profissional e acadêmica.
+- **Sobre (`SOBRE`):** Resumo profissional em sistemas ERP, bancos de dados e desenvolvimento web.
+- **Stack (`STACK`):** 4 cards organizados por área — Back-end (`PHP`, `Laravel`, `Eloquent ORM`, `MySQL`, `SQLite`, `SQL`, `Pest`, `PHPUnit`), Front-end (`HTML5`, `CSS3`, `Blade`, `Tailwind CSS`, `JavaScript`), Ferramentas e Em Evolução (Python e IA).
+- **Projetos (`PROJETOS`):** Vitrine interativa com os 4 projetos principais em destaque, botão expansível (`Mostrar todos os projetos`), galeria em `<dialog>` nativo (teclado, botões e *swipe* mobile) e selos de status.
+- **Trajetória (`TRAJETÓRIA`):** Linha do tempo profissional e acadêmica.
 - **Contato:** Links diretos com ícones SVG e cópia rápida de e-mail (`navigator.clipboard`).
 
 ## Recursos Técnicos
