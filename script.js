@@ -47,25 +47,25 @@ const projects = {
         title: { pt: "Monte Olimpo — Comunidade Discord", en: "Mount Olympus — Discord Community" },
         images: [
             {
-                src: imageBase + "olimpo-discord/zeus-hero.webp",
-                alt: {
-                    pt: "Tela inicial do site Monte Olimpo no domínio de Zeus com brasão dourado e indicadores da comunidade",
-                    en: "Mount Olympus home screen in Zeus domain with golden crest and community metrics"
-                },
-                caption: {
-                    pt: "Apresentação no domínio de Zeus (dados demonstrativos)",
-                    en: "Hero section in Zeus domain (demo data)"
-                }
-            },
-            {
                 src: imageBase + "olimpo-discord/hades-panteao.webp",
                 alt: {
                     pt: "Seção Panteão e Jornada de Ascensão alternada para o domínio roxo de Hades",
                     en: "Pantheon and Ascension Journey section switched to the purple Hades domain"
                 },
                 caption: {
-                    pt: "Alternância temática para o domínio de Hades e hierarquia interativa",
-                    en: "Thematic switch to Hades domain and interactive hierarchy"
+                    pt: "Domínio de Hades e hierarquia interativa (dados demonstrativos)",
+                    en: "Hades domain and interactive hierarchy (demo data)"
+                }
+            },
+            {
+                src: imageBase + "olimpo-discord/zeus-hero.webp",
+                alt: {
+                    pt: "Tela inicial do site Monte Olimpo no domínio de Zeus com brasão dourado e indicadores da comunidade",
+                    en: "Mount Olympus home screen in Zeus domain with golden crest and community metrics"
+                },
+                caption: {
+                    pt: "Apresentação no domínio de Zeus",
+                    en: "Hero section in Zeus domain"
                 }
             },
             {
@@ -86,36 +86,36 @@ const projects = {
         title: { pt: "Habit Tracker", en: "Habit Tracker" },
         images: [
             {
-                src: imageBase + "habit-tracker/cadastro.webp",
+                src: imageBase + "habit-tracker/hoje.webp",
                 alt: {
-                    pt: "Tela de cadastro de usuário do Habit Tracker",
-                    en: "Habit Tracker user registration screen"
+                    pt: "Painel Hoje do Habit Tracker com barra de progresso, sequência (streak), consistência e categorias coloridas",
+                    en: "Habit Tracker Today dashboard with progress bar, streak, 30-day consistency and color-coded categories"
                 },
                 caption: {
-                    pt: "Cadastro de novos usuários",
-                    en: "New user registration"
+                    pt: "Painel diário com KPIs, streak e categorias",
+                    en: "Daily dashboard with KPIs, streak and categories"
                 }
             },
             {
-                src: imageBase + "habit-tracker/deshboard.webp",
+                src: imageBase + "habit-tracker/calendario.webp",
                 alt: {
-                    pt: "Dashboard do Habit Tracker com o acompanhamento dos hábitos",
-                    en: "Habit Tracker dashboard with habit progress"
+                    pt: "Calendário mensal interativo do Habit Tracker exibindo progresso diário e resumo do dia selecionado",
+                    en: "Habit Tracker interactive monthly calendar displaying daily progress and selected day summary"
                 },
                 caption: {
-                    pt: "Dashboard de acompanhamento de hábitos",
-                    en: "Habit tracking dashboard"
+                    pt: "Calendário mensal interativo",
+                    en: "Interactive monthly calendar"
                 }
             },
             {
-                src: imageBase + "habit-tracker/habitos.webp",
+                src: imageBase + "habit-tracker/historico-anual.webp",
                 alt: {
-                    pt: "Lista dos hábitos cadastrados no Habit Tracker",
-                    en: "List of habits registered in Habit Tracker"
+                    pt: "Mapa anual de consistência do Habit Tracker estilo GitHub com cores por categoria",
+                    en: "Habit Tracker GitHub-style annual consistency heatmap with category colors"
                 },
                 caption: {
-                    pt: "Visualização dos hábitos cadastrados",
-                    en: "Registered habits overview"
+                    pt: "Mapa anual de consistência (dados demo)",
+                    en: "Annual consistency heatmap (demo data)"
                 }
             }
         ]
